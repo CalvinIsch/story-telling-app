@@ -1,0 +1,355 @@
+{
+ "_about": "Shared sound library. Recorded entries need a credit with licence (public domain, CC0 or CC BY only). See tools/sounds.py.",
+ "aye1": {
+  "tts": {
+   "voice": "am_adam",
+   "text": "Aye!",
+   "speed": 1.0,
+   "pitch": 0.94
+  }
+ },
+ "aye2": {
+  "tts": {
+   "voice": "am_echo",
+   "text": "Aye!",
+   "speed": 0.9,
+   "pitch": 1.06
+  }
+ },
+ "aye3": {
+  "tts": {
+   "voice": "am_eric",
+   "text": "Aye.",
+   "speed": 0.85,
+   "pitch": 0.88
+  }
+ },
+ "gasp": {
+  "tts": {
+   "voice": "bf_isabella",
+   "text": "Oh!",
+   "speed": 1.0,
+   "pitch": 1.08
+  }
+ },
+ "blah": {
+  "tts": {
+   "voice": "bm_george",
+   "text": "Blah, blah blah, blah. Blah blah blah blah, blah. Blah blah, blah blah blah.",
+   "speed": 1.05,
+   "pitch": 0.9
+  },
+  "peak_db": -9
+ },
+ "music_sidewalks_1921": {
+  "src": "assets/audio-src/music_sidewalks/rega_dance_orchestra_old_favorites_okeh4335b_1921.flac",
+  "start": 1.0,
+  "end": 27.0,
+  "mean_db": -20,
+  "fade_in": 0.4,
+  "fade_out": 3.5,
+  "bitrate": "96k",
+  "credit": {
+   "title": "“Old Favorites” medley waltz, opening with “The Sidewalks of New York” (Okeh 4335-B, 1921)",
+   "creator": "Rega Dance Orchestra",
+   "license": "Public domain in the United States (recording published 1921)",
+   "url": "https://archive.org/details/78_old-favorites-the-sidewalks-of-new-york-sweet-rosie-ogrady-comrades-the-bowery_r_gbia0202727b"
+  }
+ },
+ "music_water_droplets": {
+  "src": "assets/audio-src/music_gentle/kevin_macleod_water_droplets_on_the_river.mp3",
+  "start": 63.8,
+  "end": 103.8,
+  "mean_db": -20,
+  "fade_in": 2.5,
+  "fade_out": 0.6,
+  "bitrate": "96k",
+  "credit": {
+   "title": "“Water Droplets on the River”",
+   "creator": "Kevin MacLeod (incompetech.com)",
+   "license": "Licensed under Creative Commons: By Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+   "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100427"
+  }
+ },
+ "music_merry_go": {
+  "src": "assets/audio-src/music_ragtime/kevin_macleod_merry_go.mp3",
+  "start": 0.0,
+  "end": 25.0,
+  "mean_db": -20,
+  "fade_in": 0.05,
+  "fade_out": 3.0,
+  "bitrate": "96k",
+  "credit": {
+   "title": "“Merry Go”",
+   "creator": "Kevin MacLeod (incompetech.com)",
+   "license": "Licensed under Creative Commons: By Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+   "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100731"
+  }
+ },
+ "river_rapids_loop": {
+  "src": "assets/audio-src/sfx_rapids_bsb/joseph_sardin_mountain_stream_7_bsb3222.flac",
+  "start": 61.0,
+  "end": 89.0,
+  "mean_db": -24,
+  "fade_in": 0.5,
+  "fade_out": 0.5,
+  "credit": {
+   "title": "Mountain Stream #7 (BigSoundBank #3222)",
+   "creator": "Joseph Sardin & Axeline T.",
+   "license": "CC0 1.0",
+   "url": "https://bigsoundbank.com/mountain-stream-7-s3222.html"
+  }
+ },
+ "jungle_loop": {
+  "src": "assets/audio-src/sfx_jungle_walk/ezwa_walk_in_the_rainforest.ogg",
+  "start": 2.6,
+  "end": 28.2,
+  "mean_db": -24,
+  "fade_in": 0.5,
+  "fade_out": 0.5,
+  "credit": {
+   "title": "Walk in the rainforest (Guadeloupe; PDSounds #703)",
+   "creator": "ezwa",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Walk_in_the_rainforest.ogg"
+  }
+ },
+ "splash_big": {
+  "src": "assets/audio-src/sfx_splash_big_3/joseph_sardin_splash_big_3_bsb1521.flac",
+  "start": 0.05,
+  "end": 1.95,
+  "peak_db": -6,
+  "fade_in": 0.01,
+  "fade_out": 0.3,
+  "credit": {
+   "title": "Splash, Big #3 (BigSoundBank #1521)",
+   "creator": "Joseph Sardin",
+   "license": "CC0 1.0",
+   "url": "https://bigsoundbank.com/splash-big-3-s1521.html"
+  }
+ },
+ "dog_bark": {
+  "src": "assets/audio-src/sfx_dog_old_1/joseph_sardin_old_dog_barking_1_bsb2352.flac",
+  "start": 1.4,
+  "end": 2.88,
+  "peak_db": -6,
+  "fade_in": 0.01,
+  "fade_out": 0.1,
+  "credit": {
+   "title": "Old dog barking #1 (BigSoundBank #2352)",
+   "creator": "Joseph Sardin",
+   "license": "CC0 1.0",
+   "url": "https://bigsoundbank.com/old-dog-barking-1-s2352.html"
+  }
+ },
+ "paddle": {
+  "src": "assets/audio-src/sfx_paddle/joseph_sardin_rowing_slowly_bsb1514.flac",
+  "start": 5.45,
+  "end": 6.85,
+  "peak_db": -6,
+  "fade_in": 0.01,
+  "fade_out": 0.2,
+  "credit": {
+   "title": "Rowing slowly (BigSoundBank #1514)",
+   "creator": "Joseph Sardin",
+   "license": "CC0 1.0",
+   "url": "https://bigsoundbank.com/rowing-slowly-s1514.html"
+  }
+ },
+ "night_insects": {
+  "src": "assets/audio-src/sfx_night_frogs/joseph_sardin_frogs_2_bsb0998.flac",
+  "start": 82.3,
+  "end": 111.9,
+  "mean_db": -24,
+  "fade_in": 0.5,
+  "fade_out": 0.5,
+  "credit": {
+   "title": "Frogs #2 (BigSoundBank #998)",
+   "creator": "Joseph Sardin",
+   "license": "CC0 1.0",
+   "url": "https://bigsoundbank.com/frogs-2-s0998.html"
+  }
+ },
+ "hen_cluck": {
+  "src": "assets/audio-src/sfx_hens_worried/joseph_sardin_hens_worried_bsb1039.flac",
+  "start": 1.0,
+  "end": 2.2,
+  "peak_db": -6,
+  "fade_in": 0.01,
+  "fade_out": 0.1,
+  "credit": {
+   "title": "Hens worried (BigSoundBank #1039)",
+   "creator": "Joseph Sardin",
+   "license": "CC0 1.0",
+   "url": "https://bigsoundbank.com/hens-worried-s1039.html"
+  }
+ },
+ "cow_moo": {
+  "src": "assets/audio-src/sfx_cow_moos_4/joseph_sardin_cow_moos_4_bsb2384.flac",
+  "start": 0.55,
+  "end": 2.45,
+  "peak_db": -12,
+  "fade_in": 0.05,
+  "fade_out": 0.15,
+  "credit": {
+   "title": "Cow moos #4 (BigSoundBank #2384)",
+   "creator": "Joseph Sardin",
+   "license": "CC0 1.0",
+   "url": "https://bigsoundbank.com/cow-moos-4-s2384.html"
+  }
+ },
+ "sheep_baa": {
+  "src": "assets/audio-src/sfx_sheep_6/joseph_sardin_sheep_6_bsb2348.flac",
+  "start": 0.0,
+  "end": 0.97,
+  "peak_db": -6,
+  "fade_in": 0.01,
+  "fade_out": 0.12,
+  "credit": {
+   "title": "Sheep #6 (BigSoundBank #2348)",
+   "creator": "Joseph Sardin",
+   "license": "CC0 1.0",
+   "url": "https://bigsoundbank.com/sheep-6-s2348.html"
+  }
+ },
+ "plane_start": {
+  "src": "assets/audio-src/sfx_plane_start_usc/usc_red_r02_33_airplane_start_ups.flac",
+  "start": 5.2,
+  "end": 9.6,
+  "peak_db": -6,
+  "fade_in": 0.05,
+  "fade_out": 0.3,
+  "credit": {
+   "title": "R02-33 Airplane Start Ups (Red Library: Aircraft Misc, Internet Archive)",
+   "creator": "Various (USC Cinema Red/Gold sound effect libraries; tapes digitised by Craig Smith)",
+   "license": "CC0 1.0",
+   "url": "https://archive.org/details/Red_Library_Aircraft_Misc"
+  }
+ },
+ "plane_loop": {
+  "src": "assets/audio-src/sfx_plane_steady_usc/usc_gold_g03_05_light_plane_steady.flac",
+  "start": 22.0,
+  "end": 47.0,
+  "mean_db": -24,
+  "fade_in": 0.5,
+  "fade_out": 0.5,
+  "credit": {
+   "title": "G03-05 Light Plane Steady (GOLD TAPE: 03 Aircraft Light Planes, Internet Archive)",
+   "creator": "Various (USC Cinema Red/Gold sound effect libraries; tapes digitised by Craig Smith)",
+   "license": "CC0 1.0",
+   "url": "https://archive.org/details/GOLD_TAPE_03_Aircraft-Light_Planes"
+  }
+ },
+ "crowd_cheer": {
+  "src": "assets/audio-src/sfx_applause_150/joseph_sardin_applause_150_people_bsb0019.wav",
+  "start": 0.1,
+  "end": 4.3,
+  "peak_db": -10,
+  "fade_in": 0.05,
+  "fade_out": 0.5,
+  "credit": {
+   "title": "Applause: 150 People (BigSoundBank #19)",
+   "creator": "Joseph Sardin",
+   "license": "CC0 1.0",
+   "url": "https://bigsoundbank.com/applause-150-people-s0019.html"
+  }
+ },
+ "sea_loop": {
+  "src": "assets/audio-src/sfx_sea_dellec_1/joseph_sardin_sea_of_the_beach_of_dellec_1_bsb2564.flac",
+  "start": 38.0,
+  "end": 66.0,
+  "mean_db": -24,
+  "fade_in": 0.5,
+  "fade_out": 0.5,
+  "credit": {
+   "title": "Sea of the beach of Dellec #1 (BigSoundBank #2564)",
+   "creator": "Joseph Sardin",
+   "license": "CC0 1.0",
+   "url": "https://bigsoundbank.com/sea-of-the-beach-of-dellec-1-s2564.html"
+  }
+ },
+ "ship_horn": {
+  "src": "assets/audio-src/sfx_ship_horn_3/le_tiroir_du_fond_ocean_liner_horn_3_bsb3507.flac",
+  "start": 0.0,
+  "end": 3.0,
+  "peak_db": -12,
+  "fade_in": 0.03,
+  "fade_out": 0.5,
+  "credit": {
+   "title": "Ocean Liner Horn #3 (BigSoundBank #3507)",
+   "creator": "Le tiroir du fond",
+   "license": "CC0 1.0",
+   "url": "https://bigsoundbank.com/ocean-liner-horn-3-s3507.html"
+  }
+ },
+ "canary_tweet": {
+  "src": "assets/audio-src/sfx_canary_plos/plos_canary_song_audio_s1_pcbi1003052.oga",
+  "start": 14.89,
+  "end": 17.05,
+  "peak_db": -13,
+  "fade_in": 0.01,
+  "fade_out": 0.1,
+  "credit": {
+   "title": "Long-range Order in Canary Song, Audio S1 (Wikimedia Commons)",
+   "creator": "Markowitz J, Ivie E, Kligler L, Gardner T (PLOS Computational Biology, 2013)",
+   "license": "CC BY 2.5",
+   "url": "https://commons.wikimedia.org/wiki/File:Long-range-Order-in-Canary-Song-pcbi.1003052.s001.oga"
+  }
+ },
+ "wood_crash": {
+  "src": "assets/audio-src/sfx_wood_crash_usc/usc_gold_g26_05_wooden_chair_break.flac",
+  "start": 0.05,
+  "end": 1.8,
+  "peak_db": -6,
+  "fade_in": 0.01,
+  "fade_out": 0.25,
+  "credit": {
+   "title": "G26-05 Wooden Chair Break (GOLD TAPE: 26 Crashes, Internet Archive)",
+   "creator": "Various (USC Cinema Red/Gold sound effect libraries; tapes digitised by Craig Smith)",
+   "license": "CC0 1.0",
+   "url": "https://archive.org/details/GOLD_TAPE_26_Crashes"
+  }
+ },
+ "radio_static": {
+  "src": "assets/audio-src/sfx_radio_static_usc/usc_sse_comstatic_shortwave_radio_electrical_noises.flac",
+  "start": 6.0,
+  "end": 9.5,
+  "peak_db": -6,
+  "fade_in": 0.05,
+  "fade_out": 0.15,
+  "credit": {
+   "title": "COMStatic Shortwave radio with electrical noises (SSE Library: COMMUNICATIONS, Internet Archive)",
+   "creator": "Sunset Editorial sound effects library (USC Cinema archive); digitised by Craig Smith",
+   "license": "CC0 1.0",
+   "url": "https://archive.org/details/SSE_Library_COMMUNICATIONS"
+  }
+ },
+ "gulls_loop": {
+  "src": "assets/audio-src/sfx_gulls_harbor/joseph_sardin_gulls_on_the_harbor_bsb2573.flac",
+  "start": 9.0,
+  "end": 29.0,
+  "mean_db": -28,
+  "fade_in": 0.5,
+  "fade_out": 0.5,
+  "credit": {
+   "title": "Gulls on the Harbor (BigSoundBank #2573)",
+   "creator": "Joseph Sardin",
+   "license": "CC0 1.0",
+   "url": "https://bigsoundbank.com/gulls-on-the-harbor-s2573.html"
+  }
+ },
+ "wind_loop": {
+  "src": "assets/audio-src/sfx_wind_tall_grass/joseph_sardin_wind_in_tall_grass_bsb0908.wav",
+  "start": 41.0,
+  "end": 61.0,
+  "mean_db": -26,
+  "fade_in": 0.5,
+  "fade_out": 0.5,
+  "credit": {
+   "title": "Wind in Tall Grass (BigSoundBank #908)",
+   "creator": "Joseph Sardin",
+   "license": "CC0 1.0",
+   "url": "https://bigsoundbank.com/wind-in-tall-grass-s0908.html"
+  }
+ }
+}

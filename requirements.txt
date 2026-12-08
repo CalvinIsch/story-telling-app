@@ -1,0 +1,15 @@
+# Python packages for the tools in tools/. Needs Python 3.12. See SETUP.md.
+#
+#   python3.12 -m venv .venv
+#   .venv/bin/pip install -r requirements.txt
+#
+# Versions are the ones the first episodes were made with.
+
+kokoro==0.9.4           # the voice model; downloads hexgrad/Kokoro-82M (about 330 MB) the first time it runs
+misaki[en]==0.9.4       # turns English text into sounds for kokoro
+numpy==2.5.5
+soundfile==0.14.0
+faster-whisper==1.2.1   # only for `voices.py --check`, which listens back to every line
+
+# English language model used by misaki. Listed here so it is not downloaded mid-run.
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl

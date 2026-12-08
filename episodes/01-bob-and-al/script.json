@@ -1,0 +1,99 @@
+{
+  "slug": "bob-and-al-make-a-park",
+  "title": "Bob and Al Make a Park",
+  "files": [
+    "../../library/art.js",
+    "../../library/props.js",
+    "scenes.js"
+  ],
+  "voices": {
+    "narrator": {
+      "voice": "af_bella",
+      "speed": 0.93,
+      "lang": "a"
+    },
+    "bob": {
+      "voice": "am_michael",
+      "speed": 1.0,
+      "lang": "a"
+    },
+    "al": {
+      "voice": "am_onyx,am_santa",
+      "speed": 0.92,
+      "lang": "a"
+    },
+    "baroness": {
+      "voice": "bf_isabella",
+      "speed": 0.9,
+      "lang": "b"
+    }
+  },
+  "sounds": {
+    "intro": "music_merry_go",
+    "outro": "music_water_droplets",
+    "aye1": "aye1",
+    "aye2": "aye2",
+    "aye3": "aye3",
+    "gasp": "gasp",
+    "blah": "blah"
+  },
+  "lines": [
+    { "id": "t1", "who": "narrator", "text": "Bob and Al Make a Park. A mostly true story.", "pause": 500 },
+    { "id": "c1", "who": "narrator", "text": "A long time ago, New York City was hot, crowded, and had nowhere to splash." },
+    { "id": "c2", "who": "narrator", "text": "Can you help these kids cool off? Tap the fire hydrant!", "pause": 100 },
+    { "id": "c3", "who": "narrator", "text": "Ahh. That's better. But a hydrant is not a beach.", "pause": 600 },
+    { "id": "a1", "who": "narrator", "text": "This is Al. Al was the governor. That means he was the boss of the whole state." },
+    { "id": "a2", "who": "narrator", "text": "Al grew up on these very streets." },
+    { "id": "a3", "who": "al", "text": "Somebody find these kids a place to swim!", "pause": 500 },
+    { "id": "b1", "who": "narrator", "text": "Somebody did. This is Bob. Al made Bob the boss of the parks." },
+    { "id": "b2", "who": "narrator", "text": "Bob loved two things: swimming, and getting his own way." },
+    { "id": "b3", "who": "narrator", "text": "Bob was never elected to anything. Not once. It never slowed him down.", "pause": 500 },
+    { "id": "b4", "who": "bob", "text": "Governor! I know just the place. Long Island!", "pause": 900 },
+    { "id": "e1", "who": "narrator", "text": "Out on Long Island, Bob found a big, empty farm beside the bay." },
+    { "id": "e2", "who": "narrator", "text": "Nobody lived there anymore. Well. Almost nobody.", "pause": 300 },
+    { "id": "e3", "who": "narrator", "text": "Who is hiding in the bushes? Tap them and see!", "pause": 100 },
+    { "id": "e4", "who": "narrator", "text": "One!", "pause": 150 },
+    { "id": "e5", "who": "narrator", "text": "Two!", "pause": 150 },
+    { "id": "e6", "who": "narrator", "text": "Three! Three deer.", "pause": 500 },
+    { "id": "e7", "who": "bob", "text": "Perfect. A park for everybody.", "pause": 600 },
+    { "id": "e8", "who": "narrator", "text": "Nobody asked the deer.", "pause": 900 },
+    { "id": "n1", "who": "narrator", "text": "But the farm had neighbors. Very rich neighbors." },
+    { "id": "n2", "who": "narrator", "text": "They had tall hedges, fast horses, and they threw the most enormous balls.", "pause": 700 },
+    { "id": "n3", "who": "baroness", "text": "A park? Next door? But then people would come! And they would bring sandwiches.", "pause": 500 },
+    { "id": "n4", "who": "narrator", "text": "The neighbors said no.", "pause": 800 },
+    { "id": "w1", "who": "narrator", "text": "Bob did not argue. Bob wrote a law. A law is a rule for everybody." },
+    { "id": "w2", "who": "narrator", "text": "It was very, very long. And right in the middle, Bob tucked some tiny words." },
+    { "id": "w3", "who": "narrator", "text": "The lawmakers voted yes. Did they read the tiny words? They did not.", "pause": 500 },
+    { "id": "w4", "who": "narrator", "text": "But you can! Tap the tiny words.", "pause": 100 },
+    { "id": "w5", "who": "narrator", "text": "It says: the park boss may take any land he needs." },
+    { "id": "w6", "who": "narrator", "text": "And who was the park boss? Bob.", "pause": 700 },
+    { "id": "w7", "who": "narrator", "text": "It's not the size of the words that counts. It's where you put them.", "pause": 900 },
+    { "id": "r1", "who": "narrator", "text": "The neighbors marched straight to the governor." },
+    { "id": "r2", "who": "baroness", "text": "Governor! A park will fill our island with rabble from the city!", "pause": 300 },
+    { "id": "r3", "who": "narrator", "text": "Rabble is a rude word for ordinary people.", "pause": 500 },
+    { "id": "r4", "who": "al", "text": "Rabble? That's me you're talking about!", "pause": 600 },
+    { "id": "r5", "who": "narrator", "text": "Two days later, Al picked up his pen. Tap it to help him sign!", "pause": 100 },
+    { "id": "r6", "who": "narrator", "text": "Signed.", "pause": 900 },
+    { "id": "j1", "who": "narrator", "text": "So the neighbors ran to the judges. A judge decides who is right." },
+    { "id": "j2", "who": "narrator", "text": "The judges talked. And talked. For years.", "pause": 500 },
+    { "id": "j3", "who": "narrator", "text": "Bob did not wait. Bob had a rule: once you sink that first stake, nobody makes you pull it up.", "pause": 500 },
+    { "id": "j4", "who": "narrator", "text": "Help Bob open the park! Tap the gate.", "pause": 100 },
+    { "id": "j5", "who": "narrator", "text": "In came the families, with baskets and blankets and babies." },
+    { "id": "j6", "who": "narrator", "text": "They came by car. Bob never learned to drive one. He just liked telling cars where to go.", "pause": 500 },
+    { "id": "j7", "who": "narrator", "text": "When the judges finally stopped talking, it was too late. They gave the neighbors six cents. And you can't un-have a picnic.", "pause": 800 },
+    { "id": "h1", "who": "narrator", "text": "Who paid for it all? A kind old millionaire named Mr. Heckscher.", "say": "Who paid for it all? A kind old millionaire named Mr. [Heckscher](/hˈɛkʃəɹ/)." },
+    { "id": "h2", "who": "narrator", "text": "So the park got his name. That is usually how it works.", "pause": 900 },
+    { "id": "p1", "who": "narrator", "text": "And that is how Bob and Al made a park.", "pause": 500 },
+    { "id": "p2", "who": "al", "text": "Nice work, Bob.", "pause": 250 },
+    { "id": "p3", "who": "bob", "text": "Thank you, Governor.", "pause": 700 },
+    { "id": "p4", "who": "narrator", "text": "Some people said Bob was a hero. Some said Bob did not play fair." },
+    { "id": "p5", "who": "narrator", "text": "What do you think? Tap one!", "pause": 100 },
+    { "id": "p6", "who": "narrator", "text": "Ooh, good thinking. The grown-ups are still arguing about it.", "pause": 900 },
+    { "id": "z1", "who": "narrator", "text": "As for Bob, he was already looking across the water, at a long, empty strip of sand." },
+    { "id": "z2", "who": "bob", "text": "Well, now. I have an idea.", "pause": 500 },
+    { "id": "z3", "who": "narrator", "text": "It was a very big idea. But that is another story.", "pause": 900 },
+    { "id": "z4", "who": "narrator", "text": "Years later, another Bob wrote a very long book about our Bob. Your grown-up has a copy. Ask if they finished it.", "pause": 900 },
+    { "id": "z5", "who": "narrator", "text": "The end.", "pause": 300 },
+    { "id": "nudge", "who": "narrator", "text": "Go on, give it a tap!", "pause": 100 }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "slug": "amelia-earhart-and-the-very-big-ocean",
+  "title": "Amelia Earhart and the Very Big Ocean",
+  "files": [
+    "../../library/art.js",
+    "../../library/props.js",
+    "scenes.js"
+  ],
+  "voices": {
+    "narrator": {
+      "voice": "af_bella",
+      "speed": 0.93,
+      "lang": "a"
+    },
+    "amelia": {
+      "voice": "af_jessica",
+      "speed": 0.97,
+      "lang": "a"
+    },
+    "amelia_kid": {
+      "voice": "af_nova",
+      "speed": 1.02,
+      "pitch": 1.22,
+      "lang": "a"
+    },
+    "farmhand": {
+      "voice": "bm_daniel",
+      "speed": 0.92,
+      "lang": "b"
+    }
+  },
+  "sounds": {
+    "intro": "music_merry_go",
+    "outro": "music_water_droplets",
+    "hen_cluck": "hen_cluck",
+    "cow_moo": "cow_moo",
+    "sheep_baa": "sheep_baa",
+    "crowd_cheer": "crowd_cheer",
+    "sea_loop": "sea_loop",
+    "ship_horn": "ship_horn",
+    "canary_tweet": "canary_tweet",
+    "dog_bark": "dog_bark",
+    "splash_big": "splash_big"
+  },
+  "lines": [
+    {
+      "id": "t1",
+      "who": "narrator",
+      "text": "Amelia Earhart and the Very Big Ocean. A mostly true story.",
+      "say": "Amelia [Earhart](/ˈɛɹhɑɹt/) and the Very Big Ocean. A mostly true story.",
+      "pause": 500
+    },
+    {
+      "id": "h1",
+      "who": "narrator",
+      "text": "This is Amelia, age seven. She lived in Kansas with her grandparents, lots of chickens, and her little sister Muriel, called Pidge.",
+      "pause": 500
+    },
+    {
+      "id": "h2",
+      "who": "narrator",
+      "text": "Amelia loved anything fast. So she built a roller coaster, with a ramp on the shed roof and a crate for a car.",
+      "pause": 400
+    },
+    {
+      "id": "h3",
+      "who": "narrator",
+      "text": "Help her go! Tap the shed!",
+      "pause": 100
+    },
+    {
+      "id": "h4a",
+      "who": "amelia_kid",
+      "text": "Oh, Pidge!",
+      "pause": 100
+    },
+    {
+      "id": "h4b",
+      "who": "amelia_kid",
+      "text": "It's just like flying!",
+      "pause": 100
+    },
+    {
+      "id": "h5",
+      "who": "narrator",
+      "text": "Then the crate crashed. Amelia did not mind. She wanted to go again!",
+      "pause": 600
+    },
+    {
+      "id": "h6",
+      "who": "narrator",
+      "text": "A few years later, she saw an airplane at a fair. \"Rusty wire and wood,\" she said. \"Not at all interesting.\"",
+      "pause": 500
+    },
+    {
+      "id": "h7",
+      "who": "narrator",
+      "text": "She changed her mind.",
+      "pause": 900
+    },
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Years later, in California, Amelia paid for a ride in an airplane. It was very short.",
+      "pause": 400
+    },
+    {
+      "id": "a2",
+      "who": "amelia",
+      "text": "By the time I had got two or three hundred feet off the ground, I knew I had to fly.",
+      "pause": 500
+    },
+    {
+      "id": "a3",
+      "who": "narrator",
+      "text": "The ride ended quickly. She wanted another one right away.",
+      "pause": 700
+    },
+    {
+      "id": "a4",
+      "who": "narrator",
+      "text": "Lessons cost a dollar a minute, so she drove a gravel truck to pay for them.",
+      "pause": 500
+    },
+    {
+      "id": "a5",
+      "who": "narrator",
+      "text": "Her teacher was Neta Snook. A flying school had once told Neta, \"No females allowed.\" She flew anyway.",
+      "say": "Her teacher was [Neta](/nˈiɾə/) Snook. A flying school had once told [Neta](/nˈiɾə/), \"No females allowed.\" She flew anyway.",
+      "pause": 600
+    },
+    {
+      "id": "a6",
+      "who": "narrator",
+      "text": "People say Amelia slept in her brand new jacket, so it would look old. Help her! Tap the jacket!",
+      "pause": 100
+    },
+    {
+      "id": "a7",
+      "who": "narrator",
+      "text": "Now she looks like a real pilot.",
+      "pause": 700
+    },
+    {
+      "id": "a8",
+      "who": "narrator",
+      "text": "Then she bought her own plane. It was yellow. She named it the Canary.",
+      "pause": 900
+    },
+    {
+      "id": "n1",
+      "who": "narrator",
+      "text": "In 1928, a publisher named George Putnam went looking for a woman to fly the Atlantic Ocean. He found Amelia.",
+      "pause": 500
+    },
+    {
+      "id": "n2",
+      "who": "narrator",
+      "text": "But she would not be the pilot. Two men would fly. Amelia would keep the log book.",
+      "pause": 500
+    },
+    {
+      "id": "n3",
+      "who": "amelia",
+      "text": "Stultz did all the flying. I was just baggage, like a sack of potatoes.",
+      "say": "[Stultz](/stˈʌlts/) did all the flying. I was just baggage, like a sack of potatoes.",
+      "pause": 700
+    },
+    {
+      "id": "n4",
+      "who": "narrator",
+      "text": "They waited thirteen days, in Newfoundland, for good weather. Blow the clouds away! Tap them!",
+      "pause": 100
+    },
+    {
+      "id": "n5",
+      "who": "narrator",
+      "text": "At last, up they went!",
+      "pause": 600
+    },
+    {
+      "id": "w1",
+      "who": "narrator",
+      "text": "Twenty hours and forty minutes later, they landed in Wales. They were aiming for England, but nobody in Wales minded. Two thousand people came to cheer.",
+      "pause": 900
+    },
+    {
+      "id": "p1",
+      "who": "narrator",
+      "text": "Then came a parade in New York! Tap to throw confetti!",
+      "pause": 100
+    },
+    {
+      "id": "p2",
+      "who": "narrator",
+      "text": "Everyone cheered. But Amelia knew who had done the flying.",
+      "pause": 500
+    },
+    {
+      "id": "p3",
+      "who": "amelia",
+      "text": "Maybe someday I'll try it alone.",
+      "pause": 800
+    },
+    {
+      "id": "p4",
+      "who": "narrator",
+      "text": "George Putnam, the publisher, asked her to marry him. She said no. He asked again. Publishers are used to hearing no.",
+      "pause": 600
+    },
+    {
+      "id": "p5",
+      "who": "narrator",
+      "text": "In the end she said yes. But first she handed him a letter. It said she would not be kept in even an attractive cage. Tap the cage!",
+      "pause": 100
+    },
+    {
+      "id": "p6",
+      "who": "narrator",
+      "text": "Off it flew.",
+      "pause": 900
+    },
+    {
+      "id": "s1",
+      "who": "narrator",
+      "text": "Four years later, she did it again. This time, all alone.",
+      "pause": 500
+    },
+    {
+      "id": "s2",
+      "who": "narrator",
+      "text": "She was aiming for Paris. But her plane sprang a leak, so down she came, in a field in Ireland.",
+      "pause": 500
+    },
+    {
+      "id": "s3",
+      "who": "narrator",
+      "text": "The story goes that a farmhand ran up and asked her a question.",
+      "pause": 400
+    },
+    {
+      "id": "s4",
+      "who": "farmhand",
+      "text": "Have you flown far?",
+      "pause": 600
+    },
+    {
+      "id": "s5",
+      "who": "amelia",
+      "text": "From America.",
+      "pause": 900
+    },
+    {
+      "id": "s6",
+      "who": "narrator",
+      "text": "The cows kept chewing.",
+      "pause": 1100
+    },
+    {
+      "id": "o1",
+      "who": "narrator",
+      "text": "But one ocean was never enough. Amelia wanted to fly all the way around the world, with her navigator, Fred Noonan.",
+      "pause": 500
+    },
+    {
+      "id": "o2",
+      "who": "narrator",
+      "text": "They had flown twenty-two thousand miles. Only seven thousand to go.",
+      "pause": 500
+    },
+    {
+      "id": "o3",
+      "who": "narrator",
+      "text": "Next stop: Howland Island. Two miles long, in the biggest ocean on Earth. And nobody to stop and ask for directions.",
+      "pause": 700
+    },
+    {
+      "id": "o4",
+      "who": "narrator",
+      "text": "A ship waited there, sending up black smoke. The ship could hear Amelia, but they never managed to talk to each other.",
+      "pause": 600
+    },
+    {
+      "id": "o5",
+      "who": "amelia",
+      "text": "We must be on you, but cannot see you. Gas is running low.",
+      "pause": 800
+    },
+    {
+      "id": "o6",
+      "who": "narrator",
+      "text": "Help her look! Is that the island? Tap the sea!",
+      "pause": 100
+    },
+    {
+      "id": "o7a",
+      "who": "narrator",
+      "text": "That's a turtle.",
+      "pause": 300
+    },
+    {
+      "id": "o7b",
+      "who": "narrator",
+      "text": "That's a whale. Hello, whale.",
+      "pause": 300
+    },
+    {
+      "id": "o7c",
+      "who": "narrator",
+      "text": "That's just a wave.",
+      "pause": 700
+    },
+    {
+      "id": "o8",
+      "who": "narrator",
+      "text": "Amelia never found the island. And nobody ever found Amelia. The ocean was very big, and the island was very small.",
+      "pause": 800
+    },
+    {
+      "id": "o9",
+      "who": "narrator",
+      "text": "Nobody knows what happened.",
+      "pause": 1400
+    },
+    {
+      "id": "i1",
+      "who": "narrator",
+      "text": "There is an old story about a boy named Icarus. He made wings of feathers and flew so high that the sun melted them.",
+      "say": "There is an old story about a boy named [Icarus](/ˈɪkəɹəs/). He made wings of feathers and flew so high that the sun melted them.",
+      "pause": 500
+    },
+    {
+      "id": "i2",
+      "who": "narrator",
+      "text": "Grown-ups tell it so you won't fly too high. Amelia didn't fly too high. She flew a little too far.",
+      "pause": 700
+    },
+    {
+      "id": "i3",
+      "who": "narrator",
+      "text": "Once, she wrote a note to her husband.",
+      "pause": 400
+    },
+    {
+      "id": "i4",
+      "who": "amelia",
+      "text": "I want to do it because I want to do it.",
+      "pause": 900
+    },
+    {
+      "id": "i5",
+      "who": "narrator",
+      "text": "And all over the world, girls looked up at the sky and wanted to fly too. Tap a paper plane and send it up!",
+      "pause": 100
+    },
+    {
+      "id": "i6",
+      "who": "narrator",
+      "text": "Fly as far as you can. But check your gas first.",
+      "pause": 900
+    },
+    {
+      "id": "z1",
+      "who": "narrator",
+      "text": "The end.",
+      "pause": 300
+    },
+    {
+      "id": "nudge",
+      "who": "narrator",
+      "text": "Go on, give it a tap!",
+      "pause": 100
+    }
+  ]
+}

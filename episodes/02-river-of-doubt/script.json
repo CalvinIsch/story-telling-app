@@ -1,0 +1,94 @@
+{
+  "slug": "teddy-and-the-river-of-doubt",
+  "title": "Teddy and the River of Doubt",
+  "files": [
+    "../../library/art.js",
+    "../../library/props.js",
+    "scenes.js"
+  ],
+  "voices": {
+    "narrator": { "voice": "af_bella", "speed": 0.93, "lang": "a" },
+    "teddy": { "voice": "am_eric", "speed": 0.9, "pitch": 0.9, "lang": "a" },
+    "kermit": { "voice": "am_adam", "speed": 1.0, "lang": "a" },
+    "rondon": { "voice": "bm_george", "speed": 0.9, "lang": "b" }
+  },
+  "sounds": {
+    "intro": "music_merry_go",
+    "outro": "music_water_droplets",
+    "river_rapids_loop": "river_rapids_loop",
+    "jungle_loop": "jungle_loop",
+    "night_loop": "night_insects",
+    "splash_big": "splash_big",
+    "dog_bark": "dog_bark",
+    "paddle": "paddle"
+  },
+  "lines": [
+    { "id": "t1", "who": "narrator", "text": "Teddy and the River of Doubt. A mostly true story.", "pause": 500 },
+
+    { "id": "h1", "who": "narrator", "text": "This is Teddy Roosevelt. When Teddy was a little boy, he was skinny, sick, and scared of lots of things." },
+    { "id": "h2", "who": "narrator", "text": "So he made himself brave. And when he grew up and had six children, he made them brave too.", "pause": 500 },
+    { "id": "h3", "who": "teddy", "text": "Children! Time for a walk. We go over it, under it, or through it. But never, ever around!", "pause": 500 },
+    { "id": "h4", "who": "narrator", "text": "Help them get over the haystack! Tap it!", "pause": 100 },
+    { "id": "h5", "who": "narrator", "text": "Over the haystack. Through the pond. Under the fence!", "pause": 500 },
+    { "id": "h6", "who": "narrator", "text": "One of them was Kermit. Kermit was the bravest of all. Maybe a little too brave.", "pause": 500 },
+    { "id": "h7", "who": "narrator", "text": "And this is Trigueiro, Kermit's dog. He went everywhere Kermit went. It was the most dangerous job in the family.", "say": "And this is [Trigueiro](/tɹɪɡˈeɪɹoʊ/), Kermit's dog. He went everywhere Kermit went. It was the most dangerous job in the family.", "pause": 900 },
+
+    { "id": "b1", "who": "narrator", "text": "Teddy became President. Later, he tried to be President again. He lost.", "pause": 600 },
+    { "id": "b2", "who": "narrator", "text": "Some people would sit at home and sulk. Teddy went looking for the most dangerous place on the map.", "pause": 500 },
+    { "id": "b3", "who": "narrator", "text": "In Brazil, deep in the jungle, there was a river that nobody had ever drawn on a map. It was called the River of Doubt.", "pause": 400 },
+    { "id": "b4", "who": "teddy", "text": "Bully!", "pause": 550 },
+    { "id": "b4b", "who": "teddy", "text": "A river nobody has ever mapped? I'm going!", "pause": 600 },
+    { "id": "b5", "who": "narrator", "text": "Kermit was already in Brazil, building bridges. He had fallen off one. He was fine.", "pause": 500 },
+    { "id": "b6", "who": "narrator", "text": "Kermit came along to look after his father. And his father came along to look after Kermit.", "pause": 600 },
+    { "id": "b7", "who": "narrator", "text": "And then there was Colonel Rondon. He knew the jungle better than anyone. He was the commander. That means the one who gives the orders.", "say": "And then there was Colonel [Rondon](/ɹɑndˈoʊn/). He knew the jungle better than anyone. He was the commander. That means the one who gives the orders." },
+    { "id": "b8", "who": "rondon", "text": "Welcome, Colonel Roosevelt. On my river, we go carefully, and we follow orders.", "pause": 800 },
+
+    { "id": "r1", "who": "narrator", "text": "Off they went, in heavy wooden canoes." },
+    { "id": "r2", "who": "narrator", "text": "Colonel Rondon wanted to measure every bend, so he could draw the very first map.", "say": "Colonel [Rondon](/ɹɑndˈoʊn/) wanted to measure every bend, so he could draw the very first map." },
+    { "id": "r3", "who": "narrator", "text": "Kermit paddled ahead with a striped pole. Tap the pole to help him measure!", "pause": 100 },
+    { "id": "r4", "who": "narrator", "text": "Then they did it again. And again. And again.", "pause": 400 },
+    { "id": "r5", "who": "teddy", "text": "Again? At this rate we'll be home by Christmas. Next Christmas.", "pause": 400 },
+    { "id": "r6", "who": "rondon", "text": "A wrong map is worse than no map, Colonel.", "pause": 600 },
+    { "id": "r7", "who": "narrator", "text": "Teddy wanted to go fast. Rondon wanted to go carefully. And Kermit just wanted to go first.", "say": "Teddy wanted to go fast. [Rondon](/ɹɑndˈoʊn/) wanted to go carefully. And Kermit just wanted to go first.", "pause": 400 },
+    { "id": "r8", "who": "teddy", "text": "That boy is fearless. I wonder where he gets it.", "pause": 800 },
+    { "id": "r9", "who": "narrator", "text": "At night, the ants came. They ate the doctor's shirt, and one leg of Teddy's underpants.", "pause": 900 },
+
+    { "id": "w1", "who": "narrator", "text": "One morning, they heard a roar. Rapids! Rushing, crashing, rocky water. And right in the middle, an island.", "pause": 400 },
+    { "id": "w2", "who": "rondon", "text": "Everyone, pull over to the bank and wait. I will find a safe way around.", "pause": 500 },
+    { "id": "w3", "who": "narrator", "text": "But Kermit looked at the island. Maybe there was a better way on the other side." },
+    { "id": "w4", "who": "kermit", "text": "We'll just take a quick look.", "pause": 500 },
+    { "id": "w5", "who": "narrator", "text": "Kermit did not pull over. Kermit did not wait.", "pause": 400 },
+    { "id": "w6", "who": "narrator", "text": "His little canoe crossed to the island. And then the river grabbed it.", "pause": 300 },
+    { "id": "w7", "who": "narrator", "text": "Whoosh! Over the rapids. And over another one! The canoe flipped upside down.", "pause": 200 },
+    { "id": "w8", "who": "narrator", "text": "Quick! Tap the branch so Kermit can grab it!", "pause": 100 },
+    { "id": "w9", "who": "narrator", "text": "Kermit grabbed it, held on tight, and pulled himself out.", "pause": 400 },
+    { "id": "w10", "who": "narrator", "text": "And who swam beside him the whole way? His dog, Trigueiro.", "say": "And who swam beside him the whole way? His dog, [Trigueiro](/tɹɪɡˈeɪɹoʊ/).", "pause": 900 },
+
+    { "id": "l1", "who": "narrator", "text": "The canoe was gone. A whole week of food was gone. Kermit was soaked from his hat to his boots.", "pause": 500 },
+    { "id": "l2", "who": "rondon", "text": "Well. You have had a splendid bath, eh?", "pause": 500 },
+    { "id": "l3", "who": "rondon", "text": "When I say wait, I mean wait.", "pause": 500 },
+    { "id": "l4", "who": "kermit", "text": "Yes, Colonel. I should have listened.", "pause": 500 },
+    { "id": "l5", "who": "teddy", "text": "Kermit! Never do that again. Your mother would never forgive me.", "pause": 700 },
+    { "id": "l6", "who": "narrator", "text": "Being brave is good. But being brave is not the same as not listening.", "pause": 500 },
+    { "id": "l7", "who": "narrator", "text": "Sometimes the person who says wait can see the waterfall.", "pause": 1000 },
+
+    { "id": "k1", "who": "narrator", "text": "The trip got harder. Teddy hurt his leg saving a canoe, and he got very, very sick.", "pause": 400 },
+    { "id": "k2", "who": "teddy", "text": "I don't need my supper. Give it to Kermit. He's been working all day.", "pause": 500 },
+    { "id": "k3", "who": "narrator", "text": "But Kermit would not leave his father. He paddled, and he carried, and he took care of him day and night.", "pause": 400 },
+    { "id": "k4", "who": "narrator", "text": "His own shoes fell apart, so Kermit wore his father's. Most dads only say they'd give you the shoes off their feet.", "pause": 700 },
+    { "id": "k5", "who": "narrator", "text": "Teddy looked after Kermit. Kermit looked after Teddy. And together, they made it all the way down the river.", "pause": 800 },
+
+    { "id": "m1", "who": "narrator", "text": "Colonel Rondon put the river on the map, with a brand new name: the River Roosevelt.", "say": "Colonel [Rondon](/ɹɑndˈoʊn/) put the river on the map, with a brand new name: the River Roosevelt.", "pause": 400 },
+    { "id": "m2", "who": "teddy", "text": "I asked him to keep calling it the River of Doubt.", "pause": 300 },
+    { "id": "m3", "who": "narrator", "text": "He did not listen.", "pause": 300 },
+    { "id": "m4", "who": "rondon", "text": "On my river, Colonel, I give the orders.", "pause": 800 },
+    { "id": "m5", "who": "narrator", "text": "Back home, some very important map men said Teddy had made the whole river up. They had their doubts.", "pause": 600 },
+    { "id": "m6", "who": "narrator", "text": "But it's on the map today. You can find it.", "pause": 800 },
+
+    { "id": "q1", "who": "narrator", "text": "So, when the commander says wait, what do you do? Tap one!", "pause": 100 },
+    { "id": "q2", "who": "narrator", "text": "Splash! Try the other one.", "pause": 100 },
+    { "id": "q3", "who": "narrator", "text": "That's right. You wait. Even if you're very, very brave.", "pause": 900 },
+    { "id": "z1", "who": "narrator", "text": "The end.", "pause": 300 },
+    { "id": "nudge", "who": "narrator", "text": "Go on, give it a tap!", "pause": 100 }
+  ]
+}

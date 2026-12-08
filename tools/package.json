@@ -1,0 +1,9 @@
+{
+  "name": "kid-biographies-tools",
+  "private": true,
+  "type": "module",
+  "description": "Headless-browser checks for the cartoons. Uses the installed Google Chrome; no browser download.",
+  "dependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}

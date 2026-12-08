@@ -1,0 +1,404 @@
+{
+  "_about": "Every character and voice used so far. Read this before casting a new episode: reuse a character (same look, same voice) whenever the same person appears again, and do not hand a voice that already belongs to a recurring character to somebody new without the human agreeing. Add new characters here once the human has picked their voice.",
+  "characters": {
+    "narrator": {
+      "name": "Narrator",
+      "who": "Unseen storyteller for the whole series. Talks to the kid, asks for taps, delivers the dry asides.",
+      "art": null,
+      "voice": {
+        "voice": "af_bella",
+        "speed": 0.93,
+        "lang": "a"
+      },
+      "caption": {
+        "name": "",
+        "color": "#5c6b78"
+      },
+      "chosen_by": "Calvin, audition sample N2 (2026-11-28)",
+      "episodes": [
+        "01-bob-and-al",
+        "02-river-of-doubt"
+      ]
+    },
+    "bob": {
+      "name": "Bob Moses",
+      "who": "Robert Moses (1888-1981), New York's park and road builder. Drawn at about 35.",
+      "art": "ART.bob(opts)  — opts.rightHand / opts.leftHand take a prop such as PROPS.MAPROLL or PROPS.MALLET",
+      "look": "Tall, thick dark hair, white shirt with rolled sleeves, red tie, navy trousers.",
+      "voice": {
+        "voice": "am_michael",
+        "speed": 1.0,
+        "lang": "a"
+      },
+      "caption": {
+        "name": "Bob",
+        "color": "#c8452f"
+      },
+      "chosen_by": "Calvin, audition sample B1 (2026-11-28)",
+      "episodes": [
+        "01-bob-and-al"
+      ]
+    },
+    "al": {
+      "name": "Al Smith",
+      "who": "Alfred E. Smith (1873-1944), Governor of New York. Drawn at about 50.",
+      "art": "ART.al(opts)",
+      "look": "Short and round, brown derby, brown three-piece suit with a watch chain, big nose, rosy cheeks. No cigar.",
+      "voice": {
+        "voice": "am_onyx,am_santa",
+        "speed": 0.92,
+        "lang": "a"
+      },
+      "caption": {
+        "name": "Al",
+        "color": "#7b4a2b"
+      },
+      "chosen_by": "Calvin, audition sample A3, a blend of two voices (2026-11-28)",
+      "episodes": [
+        "01-bob-and-al"
+      ]
+    },
+    "baroness": {
+      "name": "The Baroness",
+      "who": "Invented. A stand-in for the wealthy Long Island neighbors (the Timber Point Club) who fought the park.",
+      "art": "ART.baroness(opts) standing; ART.rider() on horseback",
+      "look": "Plum coat, cream fur collar, pearls, wide hat with a teal feather, lorgnette, half-closed eyes.",
+      "voice": {
+        "voice": "bf_isabella",
+        "speed": 0.9,
+        "lang": "b"
+      },
+      "caption": {
+        "name": "Baroness",
+        "color": "#6b2d5c"
+      },
+      "chosen_by": "Calvin, audition sample R4 (2026-11-28)",
+      "episodes": [
+        "01-bob-and-al"
+      ]
+    },
+    "teddy": {
+      "name": "Teddy Roosevelt",
+      "who": "Theodore Roosevelt (1858-1919), drawn at 55 on the River of Doubt expedition.",
+      "art": "ART.teddy(opts) — jungle khaki and pith helmet by default; opts.home = brown suit (Sagamore Hill); opts.noHat; opts.leftHand/rightHand",
+      "look": "Stocky, round glasses, big brown walrus mustache, toothy grin, khaki shirt with pockets, tall brown boots, white pith helmet.",
+      "voice": {
+        "voice": "am_eric",
+        "speed": 0.9,
+        "pitch": 0.9,
+        "lang": "a"
+      },
+      "caption": {
+        "name": "Teddy",
+        "color": "#8a5e3c"
+      },
+      "chosen_by": "Calvin, second audition round, sample A2 (2026-11-28). Wanted deeper and slower than round 1.",
+      "episodes": [
+        "02-river-of-doubt"
+      ]
+    },
+    "kermit": {
+      "name": "Kermit Roosevelt",
+      "who": "Kermit Roosevelt (1889-1943), Teddy's second son, drawn at 24.",
+      "art": "ART.kermit(opts) — opts.noHat, opts.wet (no hat, flat hair, drips), opts.bandage; ART.kermitKid() for Kermit as a boy",
+      "look": "Tall and thin, dark hair, clean-shaven, khaki shirt with rolled sleeves, red neckerchief, brown felt slouch hat, tall boots.",
+      "voice": {
+        "voice": "am_adam",
+        "speed": 1.0,
+        "lang": "a"
+      },
+      "caption": {
+        "name": "Kermit",
+        "color": "#c8452f"
+      },
+      "chosen_by": "Calvin, audition sample B3 (2026-11-28)",
+      "episodes": [
+        "02-river-of-doubt"
+      ]
+    },
+    "rondon": {
+      "name": "Colonel Rondon",
+      "who": "Cândido Rondon (1865-1958), Brazilian army officer and co-leader of the 1914 expedition, drawn at 48.",
+      "art": "ART.rondon(opts)",
+      "look": "Shorter and very upright, brown skin, neat black mustache, olive uniform with gold buttons and shoulder boards, kepi cap, black boots.",
+      "voice": {
+        "voice": "bm_george",
+        "speed": 0.9,
+        "lang": "b"
+      },
+      "caption": {
+        "name": "Colonel Rondon",
+        "color": "#5f6b3a"
+      },
+      "chosen_by": "Calvin, audition sample C1 (2026-11-28). The model cannot do a Brazilian accent; a British voice was chosen to set him apart.",
+      "episodes": [
+        "02-river-of-doubt"
+      ]
+    },
+    "amelia": {
+      "name": "Amelia Earhart",
+      "who": "Amelia Earhart (1897-1937), aviator. Drawn at about 23 to 39. A woman pilot who also appears in the cartoon at seven as ameliaKid.",
+      "art": "ART.amelia(opts) — opts.noHat (hair instead of the flying helmet), opts.jacketLater (blouse now; a .jk layer of leather jacket fades in later), opts.noJacket, opts.scarf, opts.leftHand/rightHand. ART.ameliaKid(9) is Amelia at seven; ART.ameliaKid(13) is her sister Pidge.",
+      "look": "Honey-brown short hair, freckles, brown leather flying helmet with goggles pushed up, brown leather jacket with a cream collar and knit waistband, white silk scarf, khaki trousers, brown boots.",
+      "voice": {
+        "voice": "af_jessica",
+        "speed": 0.97,
+        "lang": "a"
+      },
+      "caption": {
+        "name": "Amelia",
+        "color": "#2f6b8f"
+      },
+      "chosen_by": "Calvin, audition sample A4 (2026-11-28)",
+      "episodes": [
+        "03-amelia-earhart"
+      ]
+    },
+    "amelia_kid": {
+      "name": "Amelia at seven",
+      "who": "The same person as 'amelia', as a child (one line in episode 3). Own voice key so the child sounds like a child.",
+      "art": "ART.ameliaKid(9)",
+      "look": "A small girl in a mustard dress with a red hair bow and honey-brown pigtails.",
+      "voice": {
+        "voice": "af_nova",
+        "speed": 1.02,
+        "pitch": 1.22,
+        "lang": "a"
+      },
+      "caption": {
+        "name": "Amelia",
+        "color": "#2f6b8f"
+      },
+      "chosen_by": "Calvin, audition sample B2 (2026-11-28)",
+      "episodes": [
+        "03-amelia-earhart"
+      ]
+    },
+    "farmhand": {
+      "name": "The Irish farmhand",
+      "who": "Invented stand-in for whoever met Amelia in the field near Derry in 1932 (the 'Have you flown far?' story). One line.",
+      "art": "ART.farmhand(opts)",
+      "look": "Ginger hair under a grey tweed flat cap, stubble, cream shirt with rolled sleeves, brown waistcoat, tall boots.",
+      "voice": {
+        "voice": "bm_daniel",
+        "speed": 0.92,
+        "lang": "b"
+      },
+      "caption": {
+        "name": "Farmhand",
+        "color": "#6b7a3a"
+      },
+      "chosen_by": "Calvin, audition sample C2 (2026-11-28). The model cannot do an Irish accent; a British voice was chosen.",
+      "episodes": [
+        "03-amelia-earhart"
+      ]
+    }
+  },
+  "extras": {
+    "_about": "Drawn but silent. Free to reuse anywhere.",
+    "heckscher": "PROPS.heckscher() — August Heckscher, small kind old millionaire with a money bag",
+    "barons": "PROPS.baron('tall' | 'round', full) — two silent gentlemen; full=true draws legs",
+    "judges": "inside PROPS.courthouse()",
+    "lawmakers": "PROPS.lawmaker(n) — asleep, with a raisable arm",
+    "kids": "ART.kid(n) — add class 'happy' (arms up) or 'smile'",
+    "grown-ups": "ART.grownup(n) — simple distant figures",
+    "family group": "family(id, n) in episodes/01-bob-and-al/scenes.js",
+    "swimmers": "PROPS.swimmer(id, x, y, n)",
+    "deer": "ART.deer('buck' | 'doe' | 'fawn'), ART.deerHead(kind) for peeking",
+    "horse": "ART.horse(); ART.rider() is the Baroness on it",
+    "dog": "ART.hound(patchColor) — also used as Al's Great Dane, Jeff",
+    "seagull": "PROPS.gull(id, x, y, scale)",
+    "crab": "PROPS.crab(id, x, y, scale)",
+    "trigueiro": "ART.hound('#8a5a32', '#c9a066') — Kermit's wheat-coloured dog Trigueiro (episode 2)",
+    "roosevelt kids": "ART.kid(0 | 5 | 10 | 30, {shirt}) beside ART.kermitKid(); see KIDS in episodes/02-river-of-doubt/scenes.js",
+    "tapir": "ART.tapir()",
+    "monkey": "ART.monkey(n)",
+    "macaw": "ART.macaw() — scarlet macaw",
+    "ant": "ART.ant(color)",
+    "paddlers": "PROPS.paddler(n, id) — a Brazilian camarada sitting in a canoe with a paddle; canoe(...) helper in episode 2 clips them at the waterline",
+    "map men": "PROPS.baron('tall' | 'round', true) reused in episode 2 as doubting London geographers",
+    "neta": "ART.neta(opts) — Neta Snook, Amelia's flying teacher: bare dark hair, blue-grey coveralls, no scarf. Silent.",
+    "putnam": "ART.putnam(opts) — George Putnam, the publisher: navy suit, red tie, round glasses, slicked hair. Silent.",
+    "stultz": "ART.stultz(opts) — Wilmer Stultz, pilot of the Friendship: brown flying jacket and helmet. Silent.",
+    "gordon": "ART.gordon(opts) — Louis 'Slim' Gordon, mechanic: blue-grey coveralls, flat cap, moustache. Silent.",
+    "noonan": "ART.noonan(opts) — Fred Noonan, navigator: white shirt, dark tie, peaked cap. Silent.",
+    "man()": "ART.man(palette, opts) — the body behind the five men above. kind: 'suit' | 'flight' | 'coverall' | 'farm' | 'navy'. Use it for any new man.",
+    "farm animals": "ART.chicken(n), ART.cat({sleep}), ART.cow() (chews by itself), ART.sheep(), ART.puffin(), ART.canaryBird()",
+    "planes": "PROPS.planeCanary(bodyColour, noseColour), planeFriendship(), planeVega(), planeElectra(gear), planeFair(), paperPlane(colour). Faces right; propellers are <g class='prop'>, add class 'spin'.",
+    "places and props": "PROPS.farmhouse(), shed(), ramp(), crateBack()/crateFront(), windmill(id), hangar(), windsock(id), jacket(id), pier(len), iceberg(), whale(), fogBank(), sack(), potato(), birdcage(id)"
+  },
+  "voices": {
+    "_about": "The local voice model (Kokoro-82M) has 28 English voices. The human picks by ear from an audition page (tools/audition.py); 'heard_as' records how a voice was labelled on a page the human listened to. Voices can be blended ('am_onyx,am_santa'), slowed or sped up (speed) and pitched (pitch, 1.0 = unchanged). The model cannot shout, whisper or do accents on request.",
+    "catalog": [
+      {
+        "id": "af_bella",
+        "accent": "American",
+        "gender": "female",
+        "heard_as": "Bright American woman",
+        "used_by": "narrator"
+      },
+      {
+        "id": "af_heart",
+        "accent": "American",
+        "gender": "female",
+        "heard_as": "Warm American woman"
+      },
+      {
+        "id": "af_alloy",
+        "accent": "American",
+        "gender": "female"
+      },
+      {
+        "id": "af_aoede",
+        "accent": "American",
+        "gender": "female"
+      },
+      {
+        "id": "af_jessica",
+        "accent": "American",
+        "gender": "female",
+        "used_by": "amelia (speed 0.97)",
+        "heard_as": "Chosen for Amelia (grown-up)"
+      },
+      {
+        "id": "af_kore",
+        "accent": "American",
+        "gender": "female"
+      },
+      {
+        "id": "af_nicole",
+        "accent": "American",
+        "gender": "female"
+      },
+      {
+        "id": "af_nova",
+        "accent": "American",
+        "gender": "female",
+        "used_by": "amelia_kid (speed 1.02, pitch 1.22)",
+        "heard_as": "Chosen for Amelia at seven, pitched up"
+      },
+      {
+        "id": "af_river",
+        "accent": "American",
+        "gender": "female"
+      },
+      {
+        "id": "af_sarah",
+        "accent": "American",
+        "gender": "female"
+      },
+      {
+        "id": "af_sky",
+        "accent": "American",
+        "gender": "female"
+      },
+      {
+        "id": "am_michael",
+        "accent": "American",
+        "gender": "male",
+        "heard_as": "Young, confident (also tried as an American-man narrator)",
+        "used_by": "bob"
+      },
+      {
+        "id": "am_onyx",
+        "accent": "American",
+        "gender": "male",
+        "heard_as": "Deep and steady",
+        "used_by": "al (blended with am_santa)"
+      },
+      {
+        "id": "am_santa",
+        "accent": "American",
+        "gender": "male",
+        "heard_as": "Jolly older man",
+        "used_by": "al (blended with am_onyx)"
+      },
+      {
+        "id": "am_fenrir",
+        "accent": "American",
+        "gender": "male",
+        "heard_as": "Big and gruff"
+      },
+      {
+        "id": "am_puck",
+        "accent": "American",
+        "gender": "male",
+        "heard_as": "Lighter, eager"
+      },
+      {
+        "id": "am_liam",
+        "accent": "American",
+        "gender": "male",
+        "heard_as": "Smooth, brisk"
+      },
+      {
+        "id": "am_eric",
+        "accent": "American",
+        "gender": "male",
+        "heard_as": "Crisp, a little bossy; slowed and pitched down a lot it became Teddy",
+        "used_by": "teddy (speed 0.9, pitch 0.9)"
+      },
+      {
+        "id": "am_adam",
+        "accent": "American",
+        "gender": "male",
+        "used_by": "kermit",
+        "heard_as": "American man (chosen for Kermit)"
+      },
+      {
+        "id": "am_echo",
+        "accent": "American",
+        "gender": "male"
+      },
+      {
+        "id": "bf_isabella",
+        "accent": "British",
+        "gender": "female",
+        "heard_as": "Posh British woman",
+        "used_by": "baroness"
+      },
+      {
+        "id": "bf_emma",
+        "accent": "British",
+        "gender": "female",
+        "heard_as": "British woman"
+      },
+      {
+        "id": "bf_alice",
+        "accent": "British",
+        "gender": "female"
+      },
+      {
+        "id": "bf_lily",
+        "accent": "British",
+        "gender": "female"
+      },
+      {
+        "id": "bm_george",
+        "accent": "British",
+        "gender": "male",
+        "heard_as": "British man (storybook)",
+        "used_by": "rondon (speed 0.9)"
+      },
+      {
+        "id": "bm_lewis",
+        "accent": "British",
+        "gender": "male",
+        "heard_as": "Posh British man"
+      },
+      {
+        "id": "bm_daniel",
+        "accent": "British",
+        "gender": "male",
+        "heard_as": "Posh British man 2; chosen for the Irish farmhand",
+        "used_by": "farmhand (speed 0.92)"
+      },
+      {
+        "id": "bm_fable",
+        "accent": "British",
+        "gender": "male",
+        "heard_as": "Posh, fussy when pitched up"
+      }
+    ]
+  }
+}

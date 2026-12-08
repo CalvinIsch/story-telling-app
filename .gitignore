@@ -1,0 +1,29 @@
+# Installed packages. Recreate them with SETUP.md.
+.venv/
+tools/node_modules/
+__pycache__/
+*.pyc
+
+# Test frames from tools/check.mjs and tools/sheet.mjs
+.qa/
+
+# Voice auditions are remade each time; audition.json (the list of voices to try) is kept
+voice-samples/clips/
+voice-samples/index.html
+
+# The template's build output (episodes 01, 02, 03 keep theirs, so they can be rebuilt without re-voicing)
+episodes/_template/build/
+
+# Original recordings (361 MB). The trimmed, levelled copies in library/sounds-cache/ ship instead,
+# and every recording's source link is in library/sounds.json.
+assets/audio-src/
+# Processed copy of a recording no episode uses
+library/sounds-cache/music_sidewalks*
+
+# Making-of videos and notes
+videos/
+
+# Machine and personal settings
+.DS_Store
+.claude/settings.local.json
+.env

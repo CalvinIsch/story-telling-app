@@ -1,0 +1,19 @@
+{
+  "slug": "template",
+  "title": "Template Episode",
+  "files": ["../../library/art.js", "../../library/props.js", "scenes.js"],
+  "voices": {
+    "narrator": { "voice": "af_bella", "speed": 0.93, "lang": "a" },
+    "bob": { "voice": "am_michael", "speed": 1.0, "lang": "a" }
+  },
+  "sounds": { "intro": "music_merry_go", "outro": "music_water_droplets" },
+  "lines": [
+    { "id": "t1", "who": "narrator", "text": "The title of the story. A mostly true story.", "pause": 500 },
+    { "id": "m1", "who": "narrator", "text": "This is Bob. Bob is walking in from the left." },
+    { "id": "m2", "who": "bob", "text": "Well, hello there!", "pause": 500 },
+    { "id": "m3", "who": "narrator", "text": "Can you say hello to the deer? Tap it!", "pause": 100 },
+    { "id": "m4", "who": "narrator", "text": "Nice work.", "pause": 700 },
+    { "id": "z1", "who": "narrator", "text": "The end.", "pause": 300 },
+    { "id": "nudge", "who": "narrator", "text": "Go on, give it a tap!", "pause": 100 }
+  ]
+}
