@@ -43,6 +43,7 @@ Run from the project root. `<ep>` is a folder name such as `01-bob-and-al`.
 | Rebuild the home page (after any new or rebuilt episode) | `node tools/home.mjs` |
 | Play it hidden and save frames to `.qa/` | `node tools/check.mjs <ep> [scene] [rate] [frameEveryMs]` |
 | Look at one piece of art | `node tools/sheet.mjs "<expression>" .qa/sheet.png` |
+| Record an MP4 (real time; taps itself after a pause; optional choice id to pick) | `node tools/record.mjs <ep> [chParty] ["out.mp4"]` (default: `videos/tell me about/`) |
 
 After editing a line, run voices then build. After editing pictures only, run build.
 
