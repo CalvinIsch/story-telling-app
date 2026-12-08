@@ -17,7 +17,8 @@
       "chosen_by": "Calvin, audition sample N2 (2026-11-28)",
       "episodes": [
         "01-bob-and-al",
-        "02-river-of-doubt"
+        "02-river-of-doubt",
+        "04-three-little-pigs"
       ]
     },
     "bob": {
@@ -192,6 +193,88 @@
       "episodes": [
         "03-amelia-earhart"
       ]
+    },
+    "freddie": {
+      "name": "Freddie",
+      "who": "Invented. The first little pig, who builds with straw (episode 4). Named by the kid.",
+      "art": "ART.pig(0, opts) — opts.held: 'straw' | 'sticks' | 'brick' | 'ball' | 'none' | markup; opts.noHat; opts.muddy",
+      "look": "Pink pig in a straw hat with a red band and mustard overalls, usually holding a red ball.",
+      "voice": {
+        "voice": "am_puck",
+        "speed": 0.95,
+        "pitch": 1.2,
+        "sentence_gap": 0.4,
+        "lang": "a"
+      },
+      "caption": {
+        "name": "Freddie",
+        "color": "#b8862e"
+      },
+      "chosen_by": "Calvin, audition sample A1 (2026-12-08). sentence_gap 0.4 added after Calvin heard too few pauses (2026-12-08)",
+      "episodes": [
+        "04-three-little-pigs"
+      ]
+    },
+    "matteo": {
+      "name": "Matteo",
+      "who": "Invented. The second little pig, who builds with sticks and likes fun songs (episode 4).",
+      "art": "ART.pig(1, opts)",
+      "look": "Pink pig in a green cap, green overalls and a red bow tie.",
+      "voice": {
+        "voice": "am_liam",
+        "speed": 1.0,
+        "pitch": 1.14,
+        "sentence_gap": 0.4,
+        "lang": "a"
+      },
+      "caption": {
+        "name": "Matteo",
+        "color": "#4a7a3c"
+      },
+      "chosen_by": "Calvin, audition sample B1 (2026-12-08). sentence_gap 0.4 added after Calvin heard too few pauses (2026-12-08)",
+      "episodes": [
+        "04-three-little-pigs"
+      ]
+    },
+    "clara": {
+      "name": "Clara",
+      "who": "Invented. The third little pig, who builds with bricks and likes a good plan (episode 4). A kid's voice: a grown-up voice pitched up.",
+      "art": "ART.pig(2, opts)",
+      "look": "Pink pig in a yellow hard hat and blue overalls, with eyelashes.",
+      "voice": {
+        "voice": "af_heart",
+        "speed": 1.05,
+        "pitch": 1.3,
+        "lang": "a"
+      },
+      "caption": {
+        "name": "Clara",
+        "color": "#2f6a9c"
+      },
+      "chosen_by": "Calvin, round-2 audition sample A1 (2026-12-08). Formant-shifted versions were tried and rejected as weird.",
+      "episodes": [
+        "04-three-little-pigs"
+      ]
+    },
+    "wolf": {
+      "name": "The Big Bad Wolf",
+      "who": "Invented. Grumpy when hungry; says sorry after the cold bath (episode 4).",
+      "art": "ART.wolf(opts) — faces left; opts.wet (drips, droopy ears), opts.duck (rubber duck on his head), opts.rightHand ('suitcase'). Parts: .cheek (puffs when huffing) with .redface inside, .head, .wbrow, .tail, .arm-l/.arm-r, .mouth-open/.mouth-closed",
+      "look": "Tall grey wolf, pale belly, long snout with small teeth, yellow eyes, bushy tail. About 560 tall at scale 1.",
+      "voice": {
+        "voice": "bm_lewis",
+        "speed": 0.9,
+        "pitch": 0.9,
+        "lang": "b"
+      },
+      "caption": {
+        "name": "Wolf",
+        "color": "#5c6270"
+      },
+      "chosen_by": "Calvin, audition sample D3 (2026-12-08)",
+      "episodes": [
+        "04-three-little-pigs"
+      ]
     }
   },
   "extras": {
@@ -225,7 +308,10 @@
     "man()": "ART.man(palette, opts) — the body behind the five men above. kind: 'suit' | 'flight' | 'coverall' | 'farm' | 'navy'. Use it for any new man.",
     "farm animals": "ART.chicken(n), ART.cat({sleep}), ART.cow() (chews by itself), ART.sheep(), ART.puffin(), ART.canaryBird()",
     "planes": "PROPS.planeCanary(bodyColour, noseColour), planeFriendship(), planeVega(), planeElectra(gear), planeFair(), paperPlane(colour). Faces right; propellers are <g class='prop'>, add class 'spin'.",
-    "places and props": "PROPS.farmhouse(), shed(), ramp(), crateBack()/crateFront(), windmill(id), hangar(), windsock(id), jacket(id), pier(len), iceberg(), whale(), fogBank(), sack(), potato(), birdcage(id)"
+    "places and props": "PROPS.farmhouse(), shed(), ramp(), crateBack()/crateFront(), windmill(id), hangar(), windsock(id), jacket(id), pier(len), iceberg(), whale(), fogBank(), sack(), potato(), birdcage(id)",
+    "grandma pig": "ART.grandmaPig(opts) — the pigs' grandma: white bun, glasses, lavender dress, apron (episode 4)",
+    "rubber duck": "ART.rubberDuck() — yellow bath duck, feet at (0,0)",
+    "pig houses and party props": "PROPS.strawHouse(id, inside), stickHouse(id, inside), brickHouse(id, inside) (parts #id-walls, -door, -roof, -chimney, -smoke, -daisy), brickPile(id), stick(x0, y0, x1, y1), wheelbarrow(id), mushroom(id, color), puddle(w), fireplace(x), bathtub(id), wallClock(id), balloon(id, color), brownies(id), bubble(r), signpost(text), bunting(x0, x1, y, n), gust(len), butterfly(id, color), ball(id) (episode 4)"
   },
   "voices": {
     "_about": "The local voice model (Kokoro-82M) has 28 English voices. The human picks by ear from an audition page (tools/audition.py); 'heard_as' records how a voice was labelled on a page the human listened to. Voices can be blended ('am_onyx,am_santa'), slowed or sped up (speed) and pitched (pitch, 1.0 = unchanged). The model cannot shout, whisper or do accents on request.",
@@ -241,7 +327,8 @@
         "id": "af_heart",
         "accent": "American",
         "gender": "female",
-        "heard_as": "Warm American woman"
+        "heard_as": "Warm American woman; Chosen for Clara, pitched up as a kid",
+        "used_by": "clara (speed 1.05, pitch 1.3)"
       },
       {
         "id": "af_alloy",
@@ -323,13 +410,15 @@
         "id": "am_puck",
         "accent": "American",
         "gender": "male",
-        "heard_as": "Lighter, eager"
+        "heard_as": "Lighter, eager; Chosen for Freddie, pitched up",
+        "used_by": "freddie (speed 0.95, pitch 1.2)"
       },
       {
         "id": "am_liam",
         "accent": "American",
         "gender": "male",
-        "heard_as": "Smooth, brisk"
+        "heard_as": "Smooth, brisk; Chosen for Matteo, pitched up",
+        "used_by": "matteo (speed 1.0, pitch 1.14)"
       },
       {
         "id": "am_eric",
@@ -384,7 +473,8 @@
         "id": "bm_lewis",
         "accent": "British",
         "gender": "male",
-        "heard_as": "Posh British man"
+        "heard_as": "Posh British man; Chosen for the Big Bad Wolf, pitched down",
+        "used_by": "wolf (speed 0.9, pitch 0.9)"
       },
       {
         "id": "bm_daniel",

@@ -924,6 +924,195 @@ var PROPS = (function () {
     return s;
   }
 
+  /* ------------------------------------------------------- the three little pigs (episode 4) */
+  var css4 = '.smoke circle{animation:ep-smoke 3.2s ease-out infinite;transform-box:fill-box;transform-origin:center}.smoke circle:nth-child(2){animation-delay:-1.1s}.smoke circle:nth-child(3){animation-delay:-2.2s}' +
+    '@keyframes ep-smoke{0%{transform:translate(0,0) scale(.5);opacity:0}20%{opacity:.8}100%{transform:translate(30px,-130px) scale(1.5);opacity:0}}' +
+    '.flutter .wing-l{animation:ep-flapl .25s ease-in-out infinite alternate}.flutter .wing-r{animation:ep-flapr .25s ease-in-out infinite alternate}' +
+    '.pendulum{animation:ep-pend 1s ease-in-out infinite alternate;transform-origin:0 0}@keyframes ep-pend{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}' +
+    '.wind path{stroke-dasharray:60 40;animation:ep-wind .5s linear infinite}@keyframes ep-wind{to{stroke-dashoffset:-100}}';
+  var st4 = document.createElement('style'); st4.textContent = css4; document.head.appendChild(st4);
+
+  /* The straw house, about 380 wide and 370 tall, bottom centre at (0,0). `inside` is drawn behind the walls and shows
+   * through the window (put a pig there). Parts that scenes move: #<id>-back (the dark inside), #<id>-wall, #<id>-roof, #<id>-door. */
+  function strawHouse(id, inside) {
+    var lines = '';
+    for (var x = -140; x <= 140; x += 22) lines += 'M' + x + ' -8q-6-50 2-100t-2-96';
+    var fringe = '';
+    for (var f = -186; f <= 180; f += 24) fringe += 'M' + f + ' -206l6 30';
+    return '<rect id="' + id + '-back" x="-150" y="-212" width="300" height="212" fill="#5a3f26"/>' + (inside || '') +
+      '<g id="' + id + '-wall"><path fill-rule="evenodd" d="M-160 0V-214H160V0ZM42-168H124V-92H42Z" fill="#e8c35a"' + o() + '/>' +
+      '<path d="' + lines + '" fill="none" stroke="#c99a2e" stroke-width="4" stroke-linecap="round" opacity=".7"/>' +
+      '<rect x="36" y="-174" width="94" height="88" rx="6" fill="none" stroke="#b07a2a" stroke-width="9"/><rect x="36" y="-174" width="94" height="88" rx="6" fill="none"' + o(4) + '/>' +
+      '<path d="M-170-2H170" stroke="#c99a2e" stroke-width="10" stroke-linecap="round"/></g>' +
+      '<g id="' + id + '-door"><rect x="-110" y="-150" width="86" height="150" rx="40" fill="#b8862e"' + o() + '/><path d="M-96-120V-6M-82-134V-6M-68-138V-6M-54-134V-6M-40-120V-6" stroke="#93691f" stroke-width="4"/><circle cx="-38" cy="-70" r="7" fill="#5a3f26"/></g>' +
+      '<g id="' + id + '-roof"><path d="M-200-196C-170-260-80-360 0-372C80-360 170-260 200-196C120-180-120-180-200-196Z" fill="#f2cf62"' + o() + '/>' +
+      '<path d="M-150-240q60-30 70-110M-90-220q30-60 40-140M-20-212q10-80 10-150M50-214q-6-70-24-150M120-230q-30-50-60-120M170-210q-40-30-70-90" fill="none" stroke="#d9b24a" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="' + fringe + '" stroke="#c99a2e" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M-8-372q8-30 26-36M8-370q-4-26-20-34" stroke="#e8c35a" stroke-width="6" stroke-linecap="round"/></g>';
+  }
+
+  /* The stick house, about 400 wide and 380 tall, bottom centre at (0,0). Gaps everywhere ("natural light"): `inside`
+   * shows through them. Parts: #<id>-sticks (walls and roof), #<id>-door (frame and door, which stays standing),
+   * #<id>-panel (the door itself, scale sx to swing it). */
+  function stickHouse(id, inside) {
+    var s = '', h = [196, 210, 188, 214, 200, 192, 216, 204, 186, 0, 0, 0, 0, 198, 212, 190, 206, 214];
+    for (var i = 0; i < 18; i++) {
+      var x = -170 + i * 20, top = -h[i], lean = ((i * 7) % 5) - 2;
+      if (!h[i]) continue;                                   // the door goes here
+      if (i >= 13 && i <= 15) { s += stick(x, 0, x + lean, -60) + stick(x + lean, -150, x, top); continue; }   // the window
+      s += stick(x, 0, x + lean, top);
+    }
+    s += stick(-186, -70, 186, -78) + stick(-186, -170, 186, -160);
+    var roof = '';
+    for (var r = 0; r < 9; r++) roof += stick(-210 + r * 12, -190 - r * 4, 0 + r * 2, -380 + r * 10) + stick(210 - r * 12, -190 - r * 4, 0 - r * 2, -380 + r * 10);
+    roof += stick(-150, -250, 150, -256) + stick(-90, -310, 96, -306);
+    return (inside || '') +
+      '<g id="' + id + '-sticks">' + s + roof + '<path d="M-6-384l14-30M10-382l-4-28" stroke="#7a5a3c" stroke-width="6" stroke-linecap="round"/></g>' +
+      '<g id="' + id + '-door">' + stick(-60, 0, -60, -186) + stick(56, 0, 56, -186) + stick(-72, -184, 70, -186) +
+      '<g transform="translate(-52,0)"><g id="' + id + '-panel"><rect x="0" y="-176" width="100" height="176" rx="6" fill="#a07a50"' + o(4.5) + '/>' +
+      '<path d="M16-170V-6M34-170V-6M52-170V-6M70-170V-6M86-170V-6" stroke="#7a5a3c" stroke-width="4"/><path d="M6-140L94-40" stroke="#7a5a3c" stroke-width="8" stroke-linecap="round"/><circle cx="84" cy="-88" r="7" fill="#e2b93b"' + o(3) + '/></g></g></g>';
+  }
+  function stick(x0, y0, x1, y1) {
+    var d = 'M' + x0 + ' ' + y0 + 'L' + x1 + ' ' + y1;
+    return '<path d="' + d + '" stroke="' + INK + '" stroke-width="15" stroke-linecap="round"/><path d="' + d + '" stroke="#9a7650" stroke-width="8" stroke-linecap="round"/>';
+  }
+
+  /* The brick house, about 620 wide and 540 tall, bottom centre at (0,0). `inside` shows through the two windows.
+   * Parts: #<id>-walls, #<id>-roof, #<id>-chimney (with #<id>-smoke), #<id>-daisy, #<id>-door. The chimney top is at (170,-540). */
+  function brickHouse(id, inside) {
+    var wall = 'M-260 0V-300H260V0ZM-210-236H-90V-124H-210ZM90-236H210V-124H90Z', rows = '';
+    for (var y = -270, k = 0; y < 0; y += 30, k++) {
+      rows += 'M-260 ' + y + 'H260';
+      for (var x = -260 + (k % 2 ? 30 : 0); x < 260; x += 60) rows += 'M' + x + ' ' + y + 'v30';
+    }
+    var tiles = '';
+    for (var t = 0; t < 6; t++) { var yy = -320 - t * 32, ww = Math.round(300 * (yy + 500) / 204) - 14; tiles += 'M' + (-ww) + ' ' + yy + 'H' + ww; }
+    return '<rect x="-250" y="-296" width="500" height="296" fill="#4a3528"/>' + (inside || '') +
+      '<g id="' + id + '-chimney"><rect x="140" y="-540" width="64" height="170" fill="#b44a36"' + o() + '/><rect x="130" y="-556" width="84" height="24" rx="4" fill="#9a3c2c"' + o() + '/>' +
+      '<g id="' + id + '-smoke" class="smoke" fill="#eef1f4" opacity=".85" pointer-events="none"><circle cx="172" cy="-576" r="20"/><circle cx="172" cy="-576" r="20"/><circle cx="172" cy="-576" r="20"/></g></g>' +
+      '<g id="' + id + '-walls"><clipPath id="' + id + '-cp"><path clip-rule="evenodd" d="' + wall + '"/></clipPath>' +
+      '<path fill-rule="evenodd" d="' + wall + '" fill="#c8553f"/>' +
+      '<path clip-path="url(#' + id + '-cp)" d="' + rows + '" stroke="#e8a08f" stroke-width="4"/>' +
+      '<path fill-rule="evenodd" d="' + wall + '" fill="none"' + o() + '/>' +
+      '<rect x="-216" y="-242" width="132" height="124" rx="4" fill="none" stroke="#fbf5ea" stroke-width="10"/><rect x="84" y="-242" width="132" height="124" rx="4" fill="none" stroke="#fbf5ea" stroke-width="10"/>' +
+      '<rect x="-226" y="-124" width="152" height="18" rx="4" fill="#fbf5ea"' + o(4) + '/><rect x="74" y="-124" width="152" height="18" rx="4" fill="#fbf5ea"' + o(4) + '/>' +
+      '<rect x="78" y="-108" width="144" height="34" rx="4" fill="#8a5a36"' + o(4) + '/>' +
+      '<g transform="translate(198,-106)"><g id="' + id + '-daisy"><path d="M0 0V-22" stroke="#5e9b50" stroke-width="5"/>' +
+      '<g transform="translate(0,-30) scale(.85)"><circle cx="0" cy="-12" r="9" fill="#fff"' + o(2.5) + '/><circle cx="12" cy="0" r="9" fill="#fff"' + o(2.5) + '/><circle cx="0" cy="12" r="9" fill="#fff"' + o(2.5) + '/><circle cx="-12" cy="0" r="9" fill="#fff"' + o(2.5) + '/><circle r="8" fill="#f2b632"' + o(2.5) + '/></g></g></g>' +
+      '<circle cx="104" cy="-112" r="8" fill="#e4573d"/><circle cx="150" cy="-114" r="8" fill="#ffd23c"/></g>' +
+      '<g id="' + id + '-door"><rect x="-50" y="-176" width="100" height="176" rx="46" fill="#3f7fb5"' + o() + '/><circle cx="30" cy="-84" r="7" fill="#e2b93b"' + o(3) + '/><rect x="-20" y="-140" width="40" height="40" rx="20" fill="#dff3f7"' + o(3.5) + '/></g>' +
+      '<g id="' + id + '-roof"><path d="M-310-296L0-500 310-296Z" fill="#7a3b30"' + o() + '/><path d="' + tiles + '" stroke="#5e2c24" stroke-width="5"/>' +
+      '<path d="M-326-292H326" stroke="' + INK + '" stroke-width="16" stroke-linecap="round"/><path d="M-326-292H326" stroke="#5e2c24" stroke-width="8" stroke-linecap="round"/></g>';
+  }
+  /* A pallet stacked with bricks, about 170 wide and 110 tall. */
+  function brickPile(id) {
+    var b = '';
+    [[-70, -36], [-14, -36], [42, -36], [-42, -64], [14, -64], [-14, -92]].forEach(function (p) { b += '<rect x="' + p[0] + '" y="' + p[1] + '" width="54" height="26" rx="3" fill="#c8553f"' + o(4) + '/>'; });
+    return '<g id="' + id + '"><rect x="-90" y="-12" width="180" height="12" rx="3" fill="#b88a58"' + o(4) + '/>' + b + '</g>';
+  }
+  /* The ball, about 54 across, centred at (0,0). */
+  function ball(id) { return '<g id="' + id + '"><g class="ball"><circle r="27" fill="#e4573d"' + o(4.5) + '/><path d="M-27 0Q0 14 27 0M0-27Q-12 0 0 27" fill="none" stroke="#fff8ea" stroke-width="5"/></g></g>'; }
+  /* A mud puddle, about 300 wide, centred at (0,0). */
+  function puddle(w) { w = w || 300; return '<ellipse rx="' + (w / 2) + '" ry="' + (w / 9) + '" fill="#8a6440"' + o(4) + '/><ellipse cx="' + (-w / 8) + '" cy="-4" rx="' + (w / 6) + '" ry="' + (w / 30) + '" fill="#a88058" opacity=".7"/>'; }
+  /* A toadstool, about 60 tall. */
+  function mushroom(id, c) {
+    return '<g id="' + id + '"><rect x="-10" y="-34" width="20" height="34" rx="8" fill="#f4ecdb"' + o(4) + '/><path d="M-36-30C-36-64 36-64 36-30Z" fill="' + (c || '#e4573d') + '"' + o(4) + '/>' +
+      '<circle cx="-14" cy="-44" r="6" fill="#fff"/><circle cx="10" cy="-50" r="5" fill="#fff"/><circle cx="22" cy="-38" r="4" fill="#fff"/></g>';
+  }
+  /* A wheelbarrow, about 230 wide, wheel at the left. */
+  function wheelbarrow(id) {
+    return '<g id="' + id + '"><path d="M100-20L150 0" stroke="' + INK + '" stroke-width="12" stroke-linecap="round"/><path d="M60-20L70 0" stroke="' + INK + '" stroke-width="10" stroke-linecap="round"/>' +
+      '<path d="M-80-90H100L70-20H-50Z" fill="#5f8f4e"' + o() + '/><path d="M100-70L170-58" stroke="#8a5a36" stroke-width="12" stroke-linecap="round"/>' +
+      '<g transform="translate(-60,-26)"><g class="wheel"><circle r="26" fill="#3a3340"' + o(4) + '/><circle r="8" fill="#9aa3a8"/></g></g></g>';
+  }
+  /* A butterfly, about 60 across. Its wings flap; give the parent class "flutter" to flap faster. */
+  function butterfly(id, c) {
+    return '<g id="' + id + '"><rect x="-40" y="-40" width="80" height="80" fill="#000" opacity="0"/>' +
+      '<g class="wing-l"><path d="M0 0C-30-40-44-10-30 4C-40 20-16 30 0 4Z" fill="' + (c || '#f2a03a') + '"' + o(3) + '/></g>' +
+      '<g class="wing-r"><path d="M0 0C30-40 44-10 30 4C40 20 16 30 0 4Z" fill="' + (c || '#f2a03a') + '"' + o(3) + '/></g>' +
+      '<ellipse rx="4" ry="16" fill="' + INK + '"/><path d="M-2-14l-8-12M2-14l8-12" stroke="' + INK + '" stroke-width="2.5" stroke-linecap="round"/></g>';
+  }
+  /* Inside Clara's house: a wall, a stone fireplace with no fire (its opening is centred at x, from y-300 to the floor at
+   * 700) and its chimney running up out of the picture. */
+  function fireplace(x) {
+    // Stones are clipped to the chimney's outline, so none can stick out past the grey.
+    var stones = '', cp = 'fpclip' + Math.round(x);
+    [[-95, -345], [10, -372], [105, -338], [-50, -395], [-125, -250], [125, -205], [-125, -120], [125, -60],
+     [-55, -480], [50, -525], [-30, -585], [60, -640], [-62, -690], [20, -735]].forEach(function (p) {
+      stones += '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="34" ry="18" fill="#a29a8e"' + o(3) + '/>';
+    });
+    return '<g transform="translate(' + x + ',700)">' +
+      '<clipPath id="' + cp + '"><path d="M-150 0V-420H-110V-760H110V-420H150V0Z"/></clipPath>' +
+      '<path d="M-150 0V-420H150V0Z" fill="#8d857a"' + o() + '/><path d="M-110-420V-760H110V-420Z" fill="#8d857a"' + o() + '/>' +
+      '<g clip-path="url(#' + cp + ')">' + stones + '</g>' +
+      '<path d="M-150 0V-420H-110V-760H110V-420H150V0Z" fill="none"' + o() + '/>' +
+      '<path d="M-100 0V-240Q-100-300-40-300H40Q100-300 100-240V0Z" fill="#2a2420"' + o() + '/>' +
+      '<path d="M-60-30l20-20 16 16 22-24 18 18 24-14" fill="none" stroke="#5a4c40" stroke-width="7" stroke-linecap="round"/>' +
+      '<rect x="-180" y="-436" width="360" height="28" rx="6" fill="#7a4e2e"' + o() + '/></g>';
+  }
+  /* A clawfoot bathtub full of cold water and bubbles, about 380 wide and 190 tall, bottom centre at (0,0). */
+  function bathtub(id) {
+    var foam = '';
+    [[-140, -176, 26], [-100, -188, 30], [-56, -182, 24], [-14, -194, 32], [34, -184, 26], [80, -192, 30], [126, -180, 24], [150, -170, 18]].forEach(function (b) {
+      foam += '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="#fff"' + o(3.5) + '/>';
+    });
+    return '<g id="' + id + '"><path d="M-150 0l-14 14M150 0l14 14M-110 0l-8 14M110 0l8 14" stroke="#e2b93b" stroke-width="12" stroke-linecap="round"/>' +
+      '<path d="M-190-170H190C190-60 150 0 90 0H-90C-150 0-190-60-190-170Z" fill="#fbf5ea"' + o() + '/>' +
+      '<path d="M-176-164H176" stroke="#7fc4e0" stroke-width="10" stroke-linecap="round"/>' +
+      '<g class="foam">' + foam + '</g>' +
+      '<rect x="-204" y="-180" width="408" height="22" rx="11" fill="#fbf5ea"' + o() + '/>' +
+      '<path d="M160-180v-46q0-14-14-14h-10" fill="none" stroke="#9aa3a8" stroke-width="10" stroke-linecap="round"/></g>';
+  }
+  /* A wall clock with a swinging pendulum, about 90 wide and 200 tall, centred on its face at (0,0). */
+  function wallClock(id) {
+    return '<g id="' + id + '"><rect x="-44" y="-50" width="88" height="200" rx="10" fill="#8a5a36"' + o() + '/>' +
+      '<g transform="translate(0,40)"><g class="pendulum"><path d="M0 0V70" stroke="#e2b93b" stroke-width="5"/><circle cy="80" r="14" fill="#e2b93b"' + o(3.5) + '/></g></g>' +
+      '<circle r="36" fill="#fbf5ea"' + o(4.5) + '/><path d="M0 0V-24M0 0L16 8" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/></g>';
+  }
+  /* A balloon on a string, about 110 wide and 360 tall, the end of the string at (0,0). The balloon itself is #<id>-b
+   * (scale it from about .2 to 1 to blow it up; it grows from its knot). */
+  function balloon(id, c) {
+    return '<g id="' + id + '"><rect x="-70" y="-370" width="140" height="370" fill="#fff" fill-opacity="0"/><path d="M0 0C-16-60 16-120 0-200" fill="none" stroke="' + INK + '" stroke-width="3"/>' +
+      '<g transform="translate(0,-200)"><g id="' + id + '-b"><path d="M-6 8L0-4 6 8Z" fill="' + c + '"' + o(3) + '/>' +
+      '<path d="M0-4C-70-20-66-160 0-164C66-160 70-20 0-4Z" fill="' + c + '"' + o(4.5) + '/><path d="M-28-120q8-20 26-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".6"/></g></g></g>';
+  }
+  /* A plate of four brownies, about 200 wide. Each brownie is #<id>-1 to -4. */
+  function brownies(id) {
+    var b = '';
+    [[-60, -40], [-4, -40], [-32, -74], [24, -70]].forEach(function (p, i) {
+      b += '<g id="' + id + '-' + (i + 1) + '"><rect x="' + p[0] + '" y="' + p[1] + '" width="52" height="34" rx="5" fill="#6b3f22"' + o(4) + '/><path d="M' + (p[0] + 6) + ' ' + (p[1] + 8) + 'h40" stroke="#8a5a36" stroke-width="5" stroke-linecap="round"/></g>';
+    });
+    return '<g id="' + id + '"><ellipse cx="0" cy="-8" rx="100" ry="22" fill="#fbf5ea"' + o(4.5) + '/>' + b + '</g>';
+  }
+  /* A soap bubble, radius r, centred at (0,0). */
+  function bubble(r) {
+    return '<circle r="' + r + '" fill="#dff3f7" fill-opacity=".35" stroke="#7fb8d4" stroke-width="4"/>' +
+      '<path d="M' + (-r * 0.55) + ' ' + (-r * 0.2) + 'A' + (r * 0.6) + ' ' + (r * 0.6) + ' 0 0 1 ' + (-r * 0.15) + ' ' + (-r * 0.6) + '" fill="none" stroke="#fff" stroke-width="' + Math.max(3, r * 0.12) + '" stroke-linecap="round"/>' +
+      '<circle cx="' + (r * 0.4) + '" cy="' + (r * 0.45) + '" r="' + (r * 0.08) + '" fill="#fff" opacity=".8"/>';
+  }
+  /* A wooden signpost with an arrow pointing left, post foot at (0,0). */
+  function signpost(text) {
+    return '<rect x="-236" y="-230" width="356" height="230" fill="#fff" fill-opacity="0"/><rect x="-10" y="-230" width="20" height="230" rx="5" fill="#8a5a36"' + o(4.5) + '/>' +
+      '<path d="M-200-230H120V-160H-200L-236-195Z" fill="#e9dcc0"' + o(5) + '/>' +
+      '<text x="-50" y="-182" text-anchor="middle" font-size="34" font-weight="900" fill="' + INK + '">' + text + '</text>';
+  }
+  /* A row of party flags on a string from (x0,y0) to (x1,y0), sagging in the middle. */
+  function bunting(x0, x1, y0, n) {
+    var cols = ['#e4573d', '#ffd23c', '#3f7fb5', '#5f8f4e', '#f6b8cf'], s = '', mid = (x0 + x1) / 2;
+    s += '<path d="M' + x0 + ' ' + y0 + 'Q' + mid + ' ' + (y0 + 70) + ' ' + x1 + ' ' + y0 + '" fill="none" stroke="' + INK + '" stroke-width="4"/>';
+    for (var i = 1; i < n; i++) {
+      var t = i / n, x = x0 + (x1 - x0) * t, y = y0 + 140 * t * (1 - t) * 1.0;
+      s += '<path d="M' + (x - 20) + ' ' + y + 'L' + (x + 20) + ' ' + y + 'L' + x + ' ' + (y + 44) + 'Z" fill="' + cols[i % 5] + '"' + o(3.5) + '/>';
+    }
+    return s;
+  }
+  /* Gusts of wind blowing to the right from (0,0). Add the class "wind" to animate. */
+  function gust(len) {
+    len = len || 300;
+    return '<g class="wind" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".9">' +
+      '<path d="M0-40C' + (len * 0.3) + '-60 ' + (len * 0.6) + '-20 ' + len + '-50"/><path d="M20 10C' + (len * 0.35) + '-10 ' + (len * 0.7) + ' 30 ' + (len * 1.1) + ' 0"/><path d="M0 60C' + (len * 0.3) + ' 40 ' + (len * 0.6) + ' 80 ' + len + ' 50"/></g>';
+  }
+
   return { DEFS: DEFS, sky: sky, sun: sun, cloud: cloud, wavesWide: wavesWide, waves: waves, tree: tree, bush: bush, grass: grass, flower: flower, gull: gull, crab: crab,
     boatBack: boatBack, boatFront: boatFront, building: building, bridge: bridge, laundry: laundry, hydrant: hydrant, spray: spray, map: map,
     mansion: mansion, hedge: hedge, baron: baron, room: room, scroll: scroll, lens: lens, lawmaker: lawmaker, aye: aye, windowNight: windowNight,
@@ -937,5 +1126,8 @@ var PROPS = (function () {
     pier: pier, iceberg: iceberg, whale: whale, fogBank: fogBank, sack: sack, potato: potato,
     hangar: hangar, windsock: windsock, jacket: jacket,
     farmhouse: farmhouse, shed: shed, ramp: ramp, crateBack: crateBack, crateFront: crateFront, windmill: windmill,
-    wheel: wheel, propeller: propeller, planeCanary: planeCanary, planeFriendship: planeFriendship, planeVega: planeVega, planeElectra: planeElectra, planeFair: planeFair, paperPlane: paperPlane };
+    wheel: wheel, propeller: propeller, planeCanary: planeCanary, planeFriendship: planeFriendship, planeVega: planeVega, planeElectra: planeElectra, planeFair: planeFair, paperPlane: paperPlane,
+    strawHouse: strawHouse, stickHouse: stickHouse, stick: stick, brickHouse: brickHouse, brickPile: brickPile, ball: ball, puddle: puddle, mushroom: mushroom,
+    wheelbarrow: wheelbarrow, butterfly: butterfly, fireplace: fireplace, bathtub: bathtub, wallClock: wallClock, balloon: balloon, brownies: brownies,
+    bubble: bubble, signpost: signpost, bunting: bunting, gust: gust };
 })();

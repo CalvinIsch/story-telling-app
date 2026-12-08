@@ -723,10 +723,128 @@ var ART = (function () {
       '<circle cx="-30" cy="-54" r="4.5" fill="' + INK + '"/><path d="M-8-4v8M8-4v8" stroke="#f2761f" stroke-width="4" stroke-linecap="round"/>';
   }
 
+  /* ------------------------------------------------- the three little pigs and the wolf (episode 4) */
+  /* Things a pig can hold in its right hand (screen right). */
+  var PIG_HELD = {
+    straw: '<g transform="translate(0,66)"><path d="M-14-6L-20 40M-6-6L-8 44M2-6L4 46M10-6L16 42M-10-4L-30 34M6-4L24 36" stroke="#e8c45a" stroke-width="5" stroke-linecap="round"/><rect x="-14" y="-4" width="28" height="9" rx="4" fill="#c8452f"/></g>',
+    sticks: '<g transform="translate(0,66)"><path d="M-12-20L-18 46M0-22L0 48M12-20L18 46" stroke="#7a5a3c" stroke-width="7" stroke-linecap="round"/><path d="M-12-20L-18 46M0-22L0 48M12-20L18 46" stroke="#9a7650" stroke-width="3" stroke-linecap="round"/></g>',
+    brick: '<g transform="translate(0,72)"><rect x="-26" y="-14" width="52" height="28" rx="3" fill="#c8553f"' + o(4) + '/><path d="M-26 0H26M0-14V0" stroke="#e8a08f" stroke-width="3"/></g>',
+    ball: '<g transform="translate(0,78)"><g class="ball"><circle r="27" fill="#e4573d"' + o(4.5) + '/><path d="M-27 0Q0 14 27 0M0-27Q-12 0 0 27" fill="none" stroke="#fff8ea" stroke-width="5"/></g></g>'
+  };
+  /* One of the three little pigs, about 310 tall with the hat, feet at (0,0), facing the viewer.
+   * n = 0 Freddie (straw hat, yellow), 1 Matteo (green cap), 2 Clara (yellow hard hat, blue), 3 Grandma (white bun, glasses, lavender, apron).
+   * opts.held: 'straw' | 'sticks' | 'brick' | 'ball' | 'none' | any markup (default: what that pig builds with; Grandma holds nothing).
+   * opts.noHat; opts.muddy (mud spots, for the bath). Parts: .arm-l .arm-r .leg-a .leg-b .head .hat .mouth-open .pupil */
+  function pig(n, opts) {
+    opts = opts || {};
+    var sk = '#f7b9bd', sn = '#f29aa4', hoof = '#8a5058';
+    var cloth = ['#e2b93b', '#5f8f4e', '#3f7fb5', '#a58cc9'][n], clothDk = ['#c49a2a', '#4a7a3c', '#2f6a9c', '#8a72b0'][n];
+    var heldKey = opts.held || ['straw', 'sticks', 'brick', 'none'][n];
+    var held = heldKey === 'none' ? '' : (PIG_HELD[heldKey] || heldKey);
+    var hat = opts.noHat ? '' : [
+      '<g class="hat"><ellipse cx="0" cy="-262" rx="84" ry="17" fill="#f2cf62"' + o(4.5) + '/>' +
+        '<path d="M-44-266C-44-308 44-308 44-266Z" fill="#f2cf62"' + o(4.5) + '/><path d="M-44-272Q0-262 44-272" fill="none" stroke="#c8452f" stroke-width="9"/>' +
+        '<path d="M-84-262l-14 6M-80-256l-10 12M84-262l14 6M80-256l10 12" stroke="#d9b24a" stroke-width="4" stroke-linecap="round"/></g>',
+      '<g class="hat"><path d="M-56-258C-60-306 54-310 58-262Z" fill="' + cloth + '"' + o(4.5) + '/>' +
+        '<path d="M-58-262C-40-252 20-250 86-262C82-246 30-240-56-248Z" fill="' + clothDk + '"' + o(4) + '/><circle cx="0" cy="-298" r="7" fill="' + clothDk + '"' + o(3.5) + '/></g>',
+      '<g class="hat"><path d="M-54-258C-54-316 54-316 54-258Z" fill="#ffd23c"' + o() + '/>' +
+        '<rect x="-66" y="-264" width="132" height="15" rx="7" fill="#ffd23c"' + o(4.5) + '/><path d="M0-310V-262" stroke="#e0a81a" stroke-width="9" stroke-linecap="round"/></g>',
+      '<g class="hat"><circle cx="0" cy="-282" r="24" fill="#f4f1ea"' + o(4.5) + '/><path d="M-40-262C-40-290 40-290 40-262Z" fill="#f4f1ea"' + o(4.5) + '/>' +
+        '<path d="M-12-300q12-10 24 0" fill="none" stroke="#c9c2b4" stroke-width="4" stroke-linecap="round"/></g>'
+    ][n];
+    var limb = '<rect x="-11" y="-6" width="22" height="62" rx="11" fill="' + sk + '"' + o(4.5) + '/><ellipse cx="0" cy="58" rx="13" ry="11" fill="' + hoof + '"' + o(4) + '/>';
+    var legPart = '<rect x="-14" y="0" width="28" height="62" rx="12" fill="' + sk + '"' + o(4.5) + '/><rect x="-14" y="48" width="28" height="14" rx="6" fill="' + hoof + '"/>';
+    var mud = opts.muddy ? '<g fill="#7a5638" opacity=".85"><ellipse cx="-30" cy="-90" rx="14" ry="10"/><ellipse cx="22" cy="-70" rx="18" ry="11"/><ellipse cx="34" cy="-226" rx="12" ry="9"/><ellipse cx="-20" cy="-30" rx="10" ry="8"/><ellipse cx="-44" cy="-250" rx="9" ry="7"/></g>' : '';
+    var specs = n === 3 ? '<g fill="none" stroke="' + INK + '" stroke-width="4"><circle cx="-24" cy="-226" r="17" fill="#fff" fill-opacity=".25"/><circle cx="24" cy="-226" r="17" fill="#fff" fill-opacity=".25"/><path d="M-7-228q7-6 14 0M-41-230l-16-6M41-230l16-6"/></g>' : '';
+    var apron = n === 3 ? '<path d="M-34-120H34L40-62Q0-50-40-62Z" fill="#fbf5ea"' + o(4) + '/><path d="M-30-104h60" stroke="#e8a0b4" stroke-width="5"/>' : '';
+    var lashes = n === 2 ? '<path d="M-36-238l-8-6M-30-242l-4-8M36-238l8-6M30-242l4-8" stroke="' + INK + '" stroke-width="3.5" stroke-linecap="round"/>' : '';
+    var cls = n === 1 ? 'b2' : n === 2 ? 'b3' : '';
+    return '' +
+      '<path d="M50-104q30-8 26 14q-8 14-18 2q-6-10 12-14" fill="none" stroke="' + INK + '" stroke-width="11" stroke-linecap="round"/>' +
+      '<path d="M50-104q30-8 26 14q-8 14-18 2q-6-10 12-14" fill="none" stroke="' + sk + '" stroke-width="5" stroke-linecap="round"/>' +
+      '<g transform="translate(-22,-62)"><g class="leg leg-a">' + legPart + '</g></g>' +
+      '<g transform="translate(22,-62)"><g class="leg leg-b">' + legPart + '</g></g>' +
+      '<ellipse cx="0" cy="-112" rx="62" ry="62" fill="' + sk + '"' + o() + '/>' +
+      '<path d="M-58-124H58C62-80 36-52 0-52C-36-52-62-80-58-124Z" fill="' + cloth + '"' + o(4.5) + '/>' +
+      '<rect x="-28" y="-156" width="56" height="38" rx="6" fill="' + cloth + '"' + o(4) + '/>' +
+      '<path d="M-24-156L-40-168M24-156L40-168" stroke="' + clothDk + '" stroke-width="8" stroke-linecap="round"/>' +
+      '<circle cx="-16" cy="-144" r="4" fill="' + clothDk + '"/><circle cx="16" cy="-144" r="4" fill="' + clothDk + '"/>' + apron + mud +
+      (n === 1 ? '<g transform="translate(0,-136)"><path d="M0 0L-28-16V16ZM0 0L28-16V16Z" fill="#c8452f"' + o(4) + '/><circle r="8" fill="#a8352a"' + o(3.5) + '/></g>' : '') +
+      arm(-56, -146, 16, 'arm-l', limb) +
+      arm(56, -146, -16, 'arm-r', limb + held) +
+      '<g class="head">' +
+      '<path d="M-50-232L-66-290-14-258Z" fill="' + sk + '"' + o(4.5) + '/><path d="M-46-246L-54-274-28-256Z" fill="' + sn + '"/>' +
+      '<path d="M50-232L66-290 14-258Z" fill="' + sk + '"' + o(4.5) + '/><path d="M46-246L54-274 28-256Z" fill="' + sn + '"/>' +
+      '<circle cx="0" cy="-208" r="62" fill="' + sk + '"' + o() + '/>' +
+      '<circle cx="-40" cy="-186" r="12" fill="#ee8e96" opacity=".55"/><circle cx="40" cy="-186" r="12" fill="#ee8e96" opacity=".55"/>' +
+      eye(-24, -226, 9, 11, 5, cls) + eye(24, -226, 9, 11, 5, cls) + lashes + specs +
+      '<ellipse cx="0" cy="-194" rx="27" ry="19" fill="' + sn + '"' + o(4.5) + '/>' +
+      '<ellipse cx="-9" cy="-194" rx="4.5" ry="7" fill="#b5606b"/><ellipse cx="9" cy="-194" rx="4.5" ry="7" fill="#b5606b"/>' +
+      mouth(0, -168, 34, 12) +
+      (opts.muddy ? '<ellipse cx="34" cy="-226" rx="12" ry="9" fill="#7a5638" opacity=".85"/>' : '') +
+      hat +
+      '</g>';
+  }
+  function grandmaPig(opts) { return pig(3, opts); }
+
+  /* Things the wolf can hold (in opts.rightHand, the arm in front). */
+  var WOLF_HELD = {
+    suitcase: '<g transform="translate(0,150)"><path d="M-22 0v-12q0-10 10-10h24q10 0 10 10V0" fill="none" stroke="' + INK + '" stroke-width="7"/><rect x="-62" y="0" width="124" height="86" rx="10" fill="#b5673a"' + o() + '/><path d="M-62 30H62" stroke="#8a4a26" stroke-width="5"/><rect x="-46" y="20" width="18" height="20" rx="3" fill="#e2b93b"' + o(3) + '/><rect x="28" y="20" width="18" height="20" rx="3" fill="#e2b93b"' + o(3) + '/></g>',
+  };
+  /* The Big Bad Wolf, about 560 tall, standing, facing left (flip him with ART.put(..., true) to face right).
+   * Parts: .cheek (scale it up to huff), .tail, .arm-l (behind) / .arm-r (in front), .leg-a / .leg-b, .head, .wbrow, .wpupil, .mouth-open.
+   * opts.wet: dripping and droopy; opts.duck: a rubber duck on his head (class "duckhat"); opts.rightHand: 'suitcase' | markup. */
+  function wolf(opts) {
+    opts = opts || {};
+    var fur = '#8d93a1', dk = '#6c7280', lt = '#dfe1e6';
+    var limb = '<rect x="-15" y="-8" width="30" height="128" rx="14" fill="' + fur + '"' + o() + '/>' +
+      '<path d="M-16 114C-20 138 20 140 16 114Z" fill="' + fur + '"' + o(4.5) + '/><path d="M-6 128v8M4 128v8" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
+    var held = opts.rightHand ? (WOLF_HELD[opts.rightHand] || opts.rightHand) : '';
+    var legL = '<rect x="-18" y="0" width="36" height="186" rx="16" fill="' + fur + '"' + o() + '/><ellipse cx="-16" cy="182" rx="40" ry="16" fill="' + dk + '"' + o(4.5) + '/>';
+    var legR = '<rect x="-18" y="0" width="36" height="186" rx="16" fill="' + fur + '"' + o() + '/><ellipse cx="-6" cy="182" rx="40" ry="16" fill="' + dk + '"' + o(4.5) + '/>';
+    var wet = opts.wet ? '<g fill="#7fc4e0"' + o(2.5) + '><path class="drip" d="M-60-210q6 12 0 18q-6-6 0-18z"/><path class="drip d2" d="M40-250q6 12 0 18q-6-6 0-18z"/>' +
+      '<path class="drip" d="M-100-392q6 12 0 18q-6-6 0-18z"/><path class="drip d2" d="M70-440q6 12 0 18q-6-6 0-18z"/></g>' : '';
+    var ears = opts.wet ?
+      '<path d="M10-478L-36-520 46-494Z" fill="' + fur + '"' + o() + '/><path d="M44-474L84-520 96-466Z" fill="' + dk + '"' + o() + '/>' :
+      '<path d="M8-478L18-560 58-486Z" fill="' + fur + '"' + o() + '/><path d="M18-492L24-534 44-494Z" fill="#e7b6b8"/><path d="M44-474L82-546 94-466Z" fill="' + dk + '"' + o() + '/>';
+    var duck = opts.duck ? '<g transform="translate(14,-490)"><g class="duckhat">' + rubberDuck() + '</g></g>' : '';
+    return '' +
+      '<g transform="translate(56,-190)"><g class="tail"><path d="M0 0C80 6 130-50 116-130C104-80 74-54 26-44C66-60 84-96 76-128C60-74 30-48 0-40Z" fill="' + fur + '"' + o() + '/>' +
+      '<path d="M116-130C126-110 124-88 114-70C108-92 108-112 116-130Z" fill="' + lt + '"/></g></g>' +
+      '<g transform="translate(-28,-196)"><g class="leg leg-a">' + legL + '</g></g>' +
+      '<g transform="translate(28,-196)"><g class="leg leg-b">' + legR + '</g></g>' +
+      arm(-62, -346, 12, 'arm-l', limb) +
+      '<ellipse cx="0" cy="-286" rx="76" ry="118" fill="' + fur + '"' + o() + '/>' +
+      '<ellipse cx="-8" cy="-268" rx="46" ry="88" fill="' + lt + '"/>' +
+      '<path d="M-44-372l14 22 10-22 12 22 10-22 12 22 12-20" fill="' + lt + '" stroke="' + lt + '" stroke-width="2"/>' +
+      arm(62, -346, -12, 'arm-r', limb + held) +
+      '<g class="head">' + ears +
+      '<path d="M66-436l32 10-22 12 26 14-34 4" fill="' + fur + '"' + o(4.5) + '/>' +
+      '<ellipse cx="26" cy="-436" rx="68" ry="62" fill="' + fur + '"' + o() + '/>' +
+      '<path d="M-22-470C-80-474-130-462-142-438C-140-416-104-404-24-408Z" fill="' + fur + '"' + o() + '/>' +
+      '<path d="M-24-414C-70-412-112-414-136-426C-122-396-70-386-20-392Z" fill="' + lt + '"' + o(4.5) + '/>' +
+      '<g transform="translate(-80,-414)"><g class="mouth-open"><path d="M-50-4Q0 12 52 0L48 16Q0 34-40 12Z" fill="#6e1f24"' + o(4) + '/><ellipse cx="4" cy="16" rx="16" ry="6" fill="#e8736a"/></g></g>' +
+      '<path d="M-126-418L-120-404-112-418M-96-414L-90-400-84-414M-66-412L-60-398-54-412" fill="#fff" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<path class="mouth-closed" d="M-132-420Q-80-404-24-414" fill="none" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>' +
+      '<ellipse cx="-140" cy="-446" rx="15" ry="12" fill="' + INK + '"/><ellipse cx="-144" cy="-450" rx="5" ry="3.5" fill="#fff" opacity=".6"/>' +
+      '<g transform="translate(-34,-414)"><g class="cheek"><circle r="34" fill="' + fur + '"' + o(4.5) + '/><circle class="redface" r="34" fill="#e0606a"' + o(4.5) + ' style="opacity:0"/><circle cx="-4" cy="6" r="12" fill="#ee8e96" opacity=".5"/></g></g>' +
+      '<ellipse cx="-14" cy="-456" rx="14" ry="13" fill="#fff6c9"' + o(4) + '/><circle class="wpupil" cx="-18" cy="-455" r="6.5" fill="' + INK + '"/>' +
+      '<path class="wbrow" d="' + (opts.wet ? 'M-36-478Q-14-490 6-486' : 'M-36-484Q-14-486 6-470') + '" fill="none" stroke="' + INK + '" stroke-width="8" stroke-linecap="round"/>' +
+      duck + '</g>' + wet;
+  }
+  /* A yellow rubber duck, about 70 wide and 60 tall, feet at (0,0), facing left. */
+  function rubberDuck() {
+    return '<path d="M-30-4C-34-34 4-40 30-26C44-18 40-2 28 0H-22C-28 0-30-2-30-4Z" fill="#ffd23c"' + o(4) + '/>' +
+      '<path d="M24-24q18-10 16 6" fill="#ffd23c"' + o(3.5) + '/>' +
+      '<circle cx="-14" cy="-44" r="18" fill="#ffd23c"' + o(4) + '/><path d="M-30-44L-46-40-30-34Z" fill="#f2761f"' + o(3) + '/>' +
+      '<circle cx="-18" cy="-48" r="3.5" fill="' + INK + '"/><path d="M0-18q10 6 18-2" fill="none" stroke="#e0a81a" stroke-width="4" stroke-linecap="round"/>';
+  }
+
   return { INK: INK, o: o, put: put, eye: eye, mouth: mouth, arm: arm, chicken: chicken, cat: cat, puffin: puffin, sheep: sheep, cow: cow, canaryBird: canaryBird,
     amelia: amelia, neta: neta, ameliaKid: ameliaKid, man: man, helmet: helmet, putnam: putnam, stultz: stultz, gordon: gordon, noonan: noonan, farmhand: farmhand,
     bob: bob, al: al, baroness: baroness, baronessTop: baronessTop, LORGNETTE: LORGNETTE,
     horse: horse, rider: rider, hound: hound, deer: deer, deerHead: deerHead, kid: kid, grownup: grownup,
     bootLeg: bootLeg, teddy: teddy, kermit: kermit, kermitKid: kermitKid, rondon: rondon,
-    tapir: tapir, monkey: monkey, macaw: macaw, ant: ant };
+    tapir: tapir, monkey: monkey, macaw: macaw, ant: ant,
+    pig: pig, grandmaPig: grandmaPig, wolf: wolf, rubberDuck: rubberDuck, PIG_HELD: PIG_HELD, WOLF_HELD: WOLF_HELD };
 })();

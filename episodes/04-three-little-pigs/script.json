@@ -1,0 +1,107 @@
+{
+  "slug": "the-three-little-pigs-and-the-big-bad-wolf",
+  "title": "The Three Little Pigs and the Big Bad Wolf",
+  "files": ["../../library/art.js", "../../library/props.js", "scenes.js"],
+  "voices": {
+    "narrator": { "voice": "af_bella", "speed": 0.93, "lang": "a" },
+    "freddie": { "voice": "am_puck", "speed": 0.95, "pitch": 1.2, "sentence_gap": 0.4, "lang": "a" },
+    "matteo": { "voice": "am_liam", "speed": 1.0, "pitch": 1.14, "sentence_gap": 0.4, "lang": "a" },
+    "clara": { "voice": "af_heart", "speed": 1.05, "pitch": 1.3, "lang": "a" },
+    "wolf": { "voice": "bm_lewis", "speed": 0.9, "pitch": 0.9, "lang": "b" }
+  },
+  "sounds": { "intro": "music_merry_go", "outro": "music_water_droplets", "hen_cluck": "hen_cluck", "cow_moo": "cow_moo", "sheep_baa": "sheep_baa",
+    "crowd_cheer": "crowd_cheer", "splash_big": "splash_big", "canary_tweet": "canary_tweet", "wind_loop": "wind_loop" },
+  "lines": [
+    { "id": "t1", "who": "narrator", "text": "The Three Little Pigs and the Big Bad Wolf. A not-even-slightly true story.", "pause": 500 },
+
+    { "id": "m1", "who": "narrator", "text": "Once upon a time, there were three little pigs. Tap each one to say hello!", "pause": 100 },
+    { "id": "m2", "who": "freddie", "text": "Hi! I'm Freddie. I like to play ball." },
+    { "id": "m3", "who": "matteo", "text": "I'm Matteo. I like fun songs." },
+    { "id": "m4", "who": "clara", "text": "I'm Clara. I like a good plan." },
+    { "id": "m5", "who": "narrator", "text": "One day, their grandma decided they were big enough to build houses of their own. She had been deciding this for quite a while.", "pause": 500 },
+    { "id": "m6", "who": "narrator", "text": "She gave them each a kiss and some advice: build it strong, and watch out for the Big Bad Wolf!", "pause": 600 },
+
+    { "id": "s1", "who": "narrator", "text": "Freddie found a pile of straw. Straw is dry grass: light, fluffy, and quick to build with." },
+    { "id": "s2", "who": "narrator", "text": "Help Freddie build! Tap the haystack.", "pause": 100 },
+    { "id": "s3", "who": "freddie", "text": "Done! Five minutes, tops." },
+    { "id": "s4", "who": "narrator", "text": "Freddie spent the rest of the day telling everyone how easy it was.", "pause": 500 },
+    { "id": "s5", "who": "freddie", "text": "Now, who wants to play ball?", "pause": 600 },
+
+    { "id": "k1", "who": "narrator", "text": "Matteo went into the woods to look for sticks." },
+    { "id": "k2", "who": "narrator", "text": "Shake the tree! Tap it to drop some sticks.", "pause": 100 },
+    { "id": "k3", "who": "matteo", "text": "Ta-da! It's not a pile of sticks. It's rustic." },
+    { "id": "k4", "who": "narrator", "text": "It has lots of natural light. Mostly through the holes.", "pause": 600 },
+
+    { "id": "b1", "who": "narrator", "text": "Clara chose bricks. Bricks are heavy, and slow to stack, and very, very strong." },
+    { "id": "b2", "who": "clara", "text": "Measure twice, stack once." },
+    { "id": "b3", "who": "narrator", "text": "Help Clara build! Tap each pile of bricks.", "pause": 100 },
+    { "id": "b4", "who": "freddie", "text": "Clara! Come and play!" },
+    { "id": "b5", "who": "clara", "text": "After I finish the chimney." },
+    { "id": "b6", "who": "narrator", "text": "She also got a building permit. It is still being processed.", "pause": 500 },
+    { "id": "b7", "who": "narrator", "text": "By sunset, Clara had the strongest house in the world.", "pause": 600 },
+
+    { "id": "w1", "who": "narrator", "text": "The next morning, along came the Big Bad Wolf. He sniffed. He smelled little pig." },
+    { "id": "w2", "who": "wolf", "text": "Little pig, little pig, let me come in!" },
+    { "id": "w3", "who": "freddie", "text": "Not by the hair of my chinny chin chin!" },
+    { "id": "w4", "who": "wolf", "text": "Then I'll huff, and I'll puff, and I'll blow your house in!" },
+    { "id": "w5", "who": "narrator", "text": "Help him huff and puff! Tap the wolf.", "pause": 100 },
+    { "id": "w6", "who": "freddie", "text": "Hey! Where did my house go?" },
+    { "id": "w7", "who": "narrator", "text": "Freddie ran as fast as his little legs could go, all the way to Matteo's.", "pause": 500 },
+
+    { "id": "x1", "who": "wolf", "text": "Little pigs, little pigs, let me come in!" },
+    { "id": "x2", "who": "matteo", "text": "Not by the hair of our chinny chin chins!" },
+    { "id": "x3", "who": "freddie", "text": "What he said!" },
+    { "id": "x4", "who": "wolf", "text": "Then I'll huff, and I'll puff, and I'll blow your house in!" },
+    { "id": "x5", "who": "narrator", "text": "Tap the wolf! Huff, and puff!", "pause": 100 },
+    { "id": "x6", "who": "matteo", "text": "Well. I still like the door." },
+    { "id": "x7", "who": "narrator", "text": "Run, little pigs! Run to Clara's!", "pause": 400 },
+
+    { "id": "y1", "who": "wolf", "text": "Little pigs, little pigs, let me come in!" },
+    { "id": "y2", "who": "clara", "text": "Not by the hair of our chinny chin chins!" },
+    { "id": "y3", "who": "wolf", "text": "Then I'll huff, and I'll puff, and I'll blow your house in!" },
+    { "id": "y4", "who": "narrator", "text": "Tap the wolf! Huff! Puff! Harder!", "pause": 100 },
+    { "id": "y5", "who": "narrator", "text": "He huffed, and he puffed, and he huffed, and he puffed. But the brick house did not move one bit." },
+    { "id": "y6", "who": "narrator", "text": "So the sneaky wolf climbed up onto the roof." },
+    { "id": "y7", "who": "clara", "text": "He's coming down the chimney!", "pause": 300 },
+
+    { "id": "z1", "who": "narrator", "text": "Clara had just filled a tub of cold water, to wash the mud off Freddie." },
+    { "id": "z2", "who": "narrator", "text": "Quick! Tap the bathtub to push it under the chimney!", "pause": 100 },
+    { "id": "z3", "who": "wolf", "text": "Cold! Cold! So cold!" },
+    { "id": "z4", "who": "narrator", "text": "And up he went, right back up the chimney, like a big, soggy rocket.", "pause": 600 },
+
+    { "id": "q1", "who": "wolf", "text": "I'm sorry. I'm not really that bad. I just get grumpy when I'm hungry." },
+    { "id": "q2", "who": "wolf", "text": "And nobody ever invites me to anything." },
+    { "id": "q3", "who": "matteo", "text": "I wonder why.", "say": "I wonder why", "pause": 600 },
+
+    { "id": "p1", "who": "narrator", "text": "Now you choose! Should the pigs forgive the wolf and have a party? Should they tell him to go away? Or should they give him a job, blowing bubbles?" },
+    { "id": "p2", "who": "narrator", "text": "Tap the one you like.", "pause": 100 },
+
+    { "id": "a1", "who": "narrator", "text": "The pigs forgave the wolf. And they threw a party: a housewarming party, at Clara's house!" },
+    { "id": "a2", "who": "clara", "text": "Wolf, could you blow up the balloons?" },
+    { "id": "a3", "who": "wolf", "text": "Could I? Watch this." },
+    { "id": "a4", "who": "narrator", "text": "Tap each balloon, and the wolf will blow it up!", "pause": 100 },
+    { "id": "a5", "who": "narrator", "text": "There was dancing, and brownies. And the wolf found out he liked brownies even more than pigs. Nobody had ever offered him any before." },
+    { "id": "a6", "who": "wolf", "text": "This is the best party I've ever been invited to!" },
+    { "id": "a7", "who": "freddie", "text": "It's the only party you've ever been invited to.", "pause": 800 },
+
+    { "id": "v1", "who": "narrator", "text": "The pigs told the wolf to go away. Help them! Tap the wolf, and tell him: go away!", "pause": 100 },
+    { "id": "v2", "who": "clara", "text": "Go away, Wolf. And don't come back." },
+    { "id": "v3", "who": "wolf", "text": "Fine. I know when I'm not wanted." },
+    { "id": "v4", "who": "wolf", "text": "I'll go and visit that nice little girl in the red hood. I'm sure she'll be very friendly." },
+    { "id": "v5", "who": "narrator", "text": "And off he went, into a different story altogether. Don't worry. Her grandma knows karate.", "pause": 500 },
+    { "id": "v6", "who": "narrator", "text": "Freddie and Matteo moved in with Clara. She made them do the dishes.", "pause": 800 },
+
+    { "id": "u1", "who": "narrator", "text": "The pigs gave the wolf a job. A puff like his was far too good to waste!" },
+    { "id": "u2", "who": "clara", "text": "Here's a bubble wand. Now, blow!" },
+    { "id": "u3", "who": "narrator", "text": "Tap the wand, and the wolf will blow bubbles!", "pause": 100 },
+    { "id": "u4", "who": "narrator", "text": "Now pop them! Pop, pop, pop!" },
+    { "id": "u5", "who": "narrator", "text": "Uh oh. Freddie floated away in a bubble! Tap it to bring him down!", "pause": 100 },
+    { "id": "u6", "who": "freddie", "text": "Again! Again!" },
+    { "id": "u7", "who": "narrator", "text": "The wolf became the best bubble blower in the whole wide world." },
+    { "id": "u8", "who": "wolf", "text": "Finally. A job where being full of hot air is a good thing.", "sentence_gap": 0.35, "max_quiet": 0.1 },
+    { "id": "u9", "who": "narrator", "text": "And he never blew down another house. Well. Hardly ever.", "pause": 800 },
+
+    { "id": "e1", "who": "narrator", "text": "The end. Want to see what happens if you choose something else?", "pause": 300 },
+    { "id": "nudge", "who": "narrator", "text": "Go on, give it a tap!", "pause": 100 }
+  ]
+}

@@ -46,6 +46,74 @@ def synth(pipe, text, voice, speed):
     return np.concatenate(chunks), words, " ".join(phon)
 
 
+def tighten(audio, words, max_quiet):
+    """Shorten every stretch of near-silence inside a clip to at most `max_quiet` seconds, and move
+    the word timings to match. For a line where the model stops dead in the middle of a phrase
+    (the wolf's "hot ... air" in episode 4); a line's "max_quiet" setting turns it on."""
+    fr = int(0.01 * SR)
+    n = len(audio) // fr
+    if n < 3:
+        return audio, words
+    rms = np.sqrt((audio[: n * fr].reshape(n, fr) ** 2).mean(axis=1))
+    quiet = rms < float(rms.max()) * 10 ** (-45 / 20)
+    keep = max(1, int(round(max_quiet / 0.01)))
+    cuts, i = [], 0
+    while i < n:
+        if quiet[i]:
+            j = i
+            while j < n and quiet[j]:
+                j += 1
+            if i > 0 and j < n and j - i > keep:  # inside the clip, not at its ends
+                a = i + keep // 2
+                cuts.append((a * fr, (a + (j - i - keep)) * fr))
+            i = j
+        else:
+            i += 1
+    if not cuts:
+        return audio, words
+    pieces, last = [], 0
+    for a, b in cuts:
+        pieces.append(audio[last:a])
+        last = b
+    pieces.append(audio[last:])
+
+    def shift(t):
+        s, gone = t * SR, 0
+        for a, b in cuts:
+            if s >= b:
+                gone += b - a
+            elif s > a:
+                return (a - gone) / SR
+        return (s - gone) / SR
+
+    return np.concatenate(pieces), [(w, shift(s), shift(e)) for w, s, e in words]
+
+
+def synth_sentences(pipe, text, voice, speed, gap, max_quiet=None):
+    """Like synth, but each sentence is rendered on its own and they are joined with `gap` seconds of
+    quiet. Kokoro leaves almost no pause after a short "Hi!" or "Well.", which made Freddie and Matteo
+    (episode 4) sound rushed; the voice's "sentence_gap" setting turns this on."""
+    parts = [p for p in re.split(r"(?<=[.!?])\s+", text.strip()) if p]
+    if len(parts) < 2:
+        a, w, ph = synth(pipe, text, voice, speed)
+        return (*tighten(a, w, max_quiet), ph) if max_quiet else (a, w, ph)
+    quiet = np.zeros(int(max(0.0, gap - LEAD - TAIL) * SR), dtype=np.float32)
+    chunks, words, phon, offset = [], [], [], 0.0
+    for i, p in enumerate(parts):
+        a, w, ph = synth(pipe, p, voice, speed)
+        a, w = trim(a, w)
+        if max_quiet:
+            a, w = tighten(a, w, max_quiet)
+        if i:
+            chunks.append(quiet)
+            offset += len(quiet) / SR
+        words += [(t, s + offset, e + offset) for t, s, e in w]
+        phon.append(ph)
+        chunks.append(a)
+        offset += len(a) / SR
+    return np.concatenate(chunks), words, " ".join(phon)
+
+
 def trim(audio, words):
     """Cut the dead air Kokoro leaves at both ends; shift word times to match."""
     env = np.abs(audio)
@@ -148,8 +216,14 @@ def main():
     for ln in script["lines"]:
         v = voices[ln["who"]]
         spoken = ln.get("say", ln["text"])
-        key = hashlib.sha1(json.dumps([spoken, ln["text"], v.get("voice"), ln.get("speed", v.get("speed", 1.0)),
-                                       v.get("pitch", 1.0), LEAD, TAIL, TARGET_RMS]).encode()).hexdigest()[:16]
+        parts = [spoken, ln["text"], v.get("voice"), ln.get("speed", v.get("speed", 1.0)),
+                 v.get("pitch", 1.0), LEAD, TAIL, TARGET_RMS]
+        gap = ln.get("sentence_gap", v.get("sentence_gap"))
+        if gap:
+            parts.append(gap)  # only when set, so lines without it keep their cached clips
+        if ln.get("max_quiet"):
+            parts.append(["max_quiet", ln["max_quiet"]])
+        key = hashlib.sha1(json.dumps(parts).encode()).hexdigest()[:16]
         ln["_key"], ln["_spoken"], ln["_v"] = key, spoken, v
         stale = args.force or cache.get(ln["id"], {}).get("key") != key or not (adir / f"{ln['id']}.mp3").exists()
         if stale and (only is None or ln["id"] in only):
@@ -162,7 +236,15 @@ def main():
         pipes = load_pipelines(sorted({ln["_v"].get("lang", "a") for ln in todo}))
         for ln in todo:
             v = ln["_v"]
-            audio, words, phon = synth(pipes[v.get("lang", "a")], ln["_spoken"], v["voice"], ln.get("speed", v.get("speed", 1.0)))
+            pipe, speed = pipes[v.get("lang", "a")], ln.get("speed", v.get("speed", 1.0))
+            gap = ln.get("sentence_gap", v.get("sentence_gap"))
+            mq = ln.get("max_quiet")
+            if gap:
+                audio, words, phon = synth_sentences(pipe, ln["_spoken"], v["voice"], speed, gap, mq)
+            else:
+                audio, words, phon = synth(pipe, ln["_spoken"], v["voice"], speed)
+                if mq:
+                    audio, words = tighten(audio, words, mq)
             audio, words = trim(audio, words)
             audio = level(audio)
             dur = len(audio) / SR

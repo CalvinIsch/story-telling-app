@@ -48,6 +48,10 @@ After editing a line, run voices then build. After editing pictures only, run bu
 
 A line in `script.json` looks like `{ "id": "c1", "who": "narrator", "text": "What the caption shows.", "pause": 500 }`. `who` must be a key under `"voices"`, copied from `library/cast.json`. Optional `"say"` is what the voice speaks when it should differ from the caption. Keep a `"nudge"` line in every episode.
 
+If a voice runs its sentences together (the model leaves almost no pause after a short "Hi!" or "Well."), add `"sentence_gap": 0.4` to that voice under `"voices"`, or to a single line. Each sentence is then rendered on its own, with that many seconds of quiet between them. Freddie and Matteo in episode 4 use it.
+
+If the voice stops dead in the middle of a phrase, add `"max_quiet": 0.1` to that line: every silence inside the clip is cut down to that many seconds. Episode 4's wolf paused a third of a second between "hot" and "air". If a line ends with a stray "s" or a hiss after its last vowel, give it a `"say"` without the final full stop: Matteo's "I wonder why." came out as "whys", and "say": "I wonder why" fixed it.
+
 `"sounds": { "intro": "music_merry_go", "outro": "music_water_droplets" }` gives any episode the standard opening and closing music; credits are added to the grown-ups' notes automatically. Everything else available is in `library/sounds.json`.
 
 ## Where things are
@@ -86,6 +90,8 @@ k.sfx('splash'); k.music('intro'); k.ambient('waves_loop', 0.2);
 
 The last scene is the end card. Copy it from `episodes/_template/scenes.js`: "The End", then `P.endButtons(y)` for the Play again / More stories / For grown-ups row, popped in after the final line. Change the picture behind it, not the buttons.
 
+**Endings the kid chooses** need no engine change; episode 4 is the pattern. A choose scene asks with `any: true` and stores the pick in a variable. Each ending is its own scene that starts with `if (!mine(k, 'party')) return;`, so the endings not picked are skipped. A "Choose again" button on the end card calls `KB.jump(SCENES.indexOf(choose))`. Test one ending at a time with `check.mjs <ep> endB`: `mine()` reads the scene id when there has been no choice.
+
 ## Rules that prevent the bugs already hit
 
 - **Set start positions on the very next line after `k.scene(...)`.** Anything that begins off-screen or hidden gets its `k.set(...)` straight after the `await k.scene(...)` line, with no other `await` in between. Otherwise it flashes in the wrong place for a moment as the scene fades in. This bug shipped once.
@@ -100,6 +106,9 @@ The last scene is the end card. Copy it from `episodes/_template/scenes.js`: "Th
 - **A tap ring appears the instant `k.ask` starts, even while the scene is still crossfading in.** If the ask comes first in a scene, `await k.wait(1100)` before it.
 - **Water and anything else that must span the stage** uses `PROPS.wavesWide`, not `PROPS.waves`, which stops about two thirds of the way across.
 - **Invisible layers still catch taps.** A full-screen overlay (night, dawn) or a hidden character that sits over something tappable needs `pointer-events="none"`. `tools/check.mjs` taps in code and will not notice; click the real thing. In episode 2 a hidden night layer made the pole impossible to tap.
+- **A tap on the middle of a thing must hit it.** A thin or mostly empty drawing (a balloon on a string, a signpost) needs an invisible hit area, `<rect ... fill="#fff" fill-opacity="0"/>`, as its first child. Otherwise a tap at its centre lands on the empty space around it: in episode 4 a real mouse needed 33 clicks to blow up three balloons. To check, play the scene without `auto` in a script and click the centre of every element with class `glow`.
+- **Cue words are matched without punctuation**, lower case: the cue for "Ta-da!" is `'tada'`, and for "Matteo's" it is `"matteo's"`. `check.mjs` warns "cue word not found" when one misses.
+- **A character drawn flipped** (`ART.put(..., true)`) has a negative x scale, so `k.to` moves it the wrong way unless x is divided by that scale. Use `scr()` from episode 4.
 - **Check claims before they ship.** In episode 1 a fact-check changed four lines, including one that was simply false.
 - **Recorded sound and music** must be public domain, CC0 or CC BY, with the source and licence written down. Nothing share-alike or non-commercial.
 - **Moving slowly is the style.** Tweens of 600 to 3000 ms, one main action at a time.
@@ -123,4 +132,5 @@ Unseen narrator who speaks to the kid as "you". Ages 5 to 7: short sentences, ne
 
 - Claude cannot hear. Voices, music and sound levels need a human listen.
 - The local voice model reads clearly but cannot shout, whisper or do accents on request. A paid voice service would act better; the script format would not change.
+- **There are no child voices.** Every free voice model is trained on grown-ups, and no openly licensed kid voice was found online (searched for episode 4). Never clone a recording of a real child. For a kid, raise a grown-up voice with `"pitch"`, the plain chipmunk trick: Clara in episode 4 is `af_heart` at speed 1.05, pitch 1.3, and young Amelia is `af_nova` at pitch 1.22. Raising the pitch while keeping the voice's size (formant shifting with ffmpeg's rubberband filter) was tried for Clara and sounded weird to the human, so don't offer it again.
 - Art is flat-shape SVG drawn in code. A new character takes a few rounds of `tools/sheet.mjs` to get right.
